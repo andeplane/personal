@@ -188,7 +188,7 @@ requestAnimationFrame(loop)
 <p class="body in" style="--i:3"><b class="strong">Any method</b> must at least write down n² numbers.</p>
 <div class="card in" style="--i:4; gap:8px">
 <p class="label">The exponent of matrix multiplication</p>
-<p class="eq">ω = the smallest <i>s</i> with an <i>O</i>(<i>n<sup>s</sup></i>) algorithm</p>
+<p class="eq">ω = the infimum of <i>s</i> such that <i>O</i>(<i>n<sup>s</sup></i>) operations suffice</p>
 <p class="label">So 2 ≤ ω ≤ 3. The open question: where in between?</p>
 </div>
 </div>
@@ -258,7 +258,7 @@ requestAnimationFrame(loop)
 <p class="body in" style="--i:4">The best lower bounds had the form <i>c</i>·<i>n</i>², which says nothing beyond ω ≥ 2.</p>
 </div>
 </div>
-<p class="foot">Classical bounds: standard literature. 2026 bounds: OpenAI Math releases, Sep–Nov 2026.</p>
+<p class="foot">Classical bounds: standard literature. 2026: OpenAI Math releases; every-field 9/4 by Lü and by Amanov, van den Berg and Zuiddam.</p>
 </section>
 
 <section id="answer" data-page="5" class="amber statement" data-transition="fade">
@@ -275,7 +275,7 @@ requestAnimationFrame(loop)
 <h2 class="title">The cost lies a factor n<sup>1/4</sup> above the size of the answer</h2>
 </div>
 <table class="tbl in" style="--i:1">
-<tr class="tbl-head"><th style="width:18%; color:#F2F3EF">Side n</th><th style="color:#F2F3EF; text-align:right">n² · size of the answer</th><th style="color:#F2F3EF; text-align:right">n<sup>9/4</sup> · best possible</th><th style="color:#F2F3EF; text-align:right">n³ · schoolbook</th><th style="color:#F2F3EF; text-align:right">gap n<sup>1/4</sup></th></tr>
+<tr class="tbl-head"><th style="width:18%; color:#F2F3EF">Side n</th><th style="color:#F2F3EF; text-align:right">n² · size of the answer</th><th style="color:#F2F3EF; text-align:right">n<sup>9/4</sup> · lower-bound scale</th><th style="color:#F2F3EF; text-align:right">n³ · schoolbook</th><th style="color:#F2F3EF; text-align:right">gap n<sup>1/4</sup></th></tr>
 <tr><td>10</td><td style="text-align:right">100</td><td style="text-align:right">178</td><td style="text-align:right">1,000</td><td style="text-align:right">1.8×</td></tr>
 <tr><td>1,000</td><td style="text-align:right">10⁶</td><td style="text-align:right">5.6 × 10⁶</td><td style="text-align:right">10⁹</td><td style="text-align:right">5.6×</td></tr>
 <tr><td>1,000,000</td><td style="text-align:right">10¹²</td><td style="text-align:right">3.2 × 10¹³</td><td style="text-align:right">10¹⁸</td><td style="text-align:right">31.6×</td></tr>
@@ -367,7 +367,7 @@ requestAnimationFrame(loop)
 <p class="body in" style="--i:2"><b class="strong">Picture T<sub>n</sub> as a triangle.</b> Its three factors sit at A, B, C, and each index i, j, k is a wire shared by two of them.</p>
 <p class="body in" style="--i:3"><b class="strong">Cut it with a line.</b> A line through the triangle always cuts two wires. Across the cut, T<sub>n</sub> is a matrix of rank n · n = n².</p>
 <p class="body in" style="--i:4"><b class="strong">A rank-r algorithm</b> is one label shared by all three sites. The cut separates it once, so its rank is at most r.</p>
-<p class="lead fragment">So r ≥ n². Every straight cut gives the same 2 : 1 ratio, and so does their average: <b>ω ≥ 2</b>, and no more.</p>
+<p class="lead fragment">So r ≥ n². Every separating cut gives 2 : 1, and flat-space prices give 2 too: <b>ω ≥ 2</b>, no more.</p>
 </div>
 </div>
 <p class="foot">Matrix rank across a cut is a spectral point · Euclidean geometry in the asymptotic spectrum of tensors (2026), §1.1</p>
@@ -539,11 +539,11 @@ requestAnimationFrame(loop)
 <div class="col grow" style="gap:20px">
 <p class="body in" style="--i:2"><b class="strong">Two list tests check a delivery.</b> One test confirms the records’ tags form a permutation, a second that each record matches what is at its destination.</p>
 <p class="body in" style="--i:3"><b class="strong">So a cheap list test</b> would deliver records to random places cheaply.</p>
-<p class="body in" style="--i:4"><b class="strong">In the right geometry</b>, random destinations sit about √log q apart, while every wire is short. Prices make the wire a network uses add up to at least the distance records travel.</p>
+<p class="body in" style="--i:4"><b class="strong">In the right geometry</b>, random destinations sit about √log q apart, while wires are short on average. Prices make the wire a network uses add up to at least the distance records travel.</p>
 <p class="lead fragment">At least √log q of wire per bit. Any floor w<sup>σ</sup> with σ &lt; ½ follows.</p>
 </div>
 </div>
-<p class="foot">Animation: records steered bit by bit through a butterfly-style network. The bound is the paper’s (§3) for fields without ports.</p>
+<p class="foot">Animation: butterfly-style routing. Bound: §4.2 (no ports); fields with ports use a separate argument (§4.3).</p>
 </section>
 
 <section id="squeeze" data-page="13" class="s" data-transition="fade">
@@ -553,14 +553,14 @@ requestAnimationFrame(loop)
 </div>
 <div class="row" style="gap:56px">
 <div class="host fd" style="--i:1; width:960px; height:600px">
-<svg aria-label="Illustrative chart: cost per input bit on a log scale against compression round 0 to 5. It starts at about 4,100, falls to 520, 68, 12, 5 and 4.1, crossing a dashed floor at about 12 between rounds 3 and 4." style="position:absolute; left:0; top:30px" width="940" height="500" viewBox="0 0 940 500">
-<rect x="100" y="346.3" width="760" height="113.7" fill="#E0A43A" fill-opacity="0.14"/>
+<svg aria-label="Illustrative chart: cost per input bit on a log scale against compression round 0 to 5. It starts at about 4,100, falls to 520, 68, 12, 5 and 4.1, crossing a dashed floor at about 6.5 between rounds 3 and 4." style="position:absolute; left:0; top:30px" width="940" height="500" viewBox="0 0 940 500">
+<rect x="100" y="374.7" width="760" height="85.3" fill="#E0A43A" fill-opacity="0.14"/>
 <line x1="100" y1="40" x2="860" y2="40" stroke="#E2E4DD" stroke-width="2"/>
 <line x1="100" y1="145" x2="860" y2="145" stroke="#E2E4DD" stroke-width="2"/>
 <line x1="100" y1="250" x2="860" y2="250" stroke="#E2E4DD" stroke-width="2"/>
 <line x1="100" y1="355" x2="860" y2="355" stroke="#E2E4DD" stroke-width="2"/>
 <line x1="100" y1="460" x2="860" y2="460" stroke="#13151D" stroke-width="2"/>
-<line x1="100" y1="346.3" x2="860" y2="346.3" stroke="#1C6B6B" stroke-width="4" stroke-dasharray="12 8"/>
+<line x1="100" y1="374.7" x2="860" y2="374.7" stroke="#1C6B6B" stroke-width="4" stroke-dasharray="12 8"/>
 <path d="M100 80.7 L250 175.2 L400 267.6 L550 346.7 L700 386.6 L850 395.3" fill="none" stroke="#13151D" stroke-width="5" stroke-linejoin="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.6s"/></path>
 <g fill="#13151D"><circle cx="100" cy="80.7" r="9"/><circle cx="250" cy="175.2" r="9"/><circle cx="400" cy="267.6" r="9"/><circle cx="550" cy="346.7" r="9"/></g>
 <g fill="#E0A43A" stroke="#13151D" stroke-width="3"><circle cx="700" cy="386.6" r="10"/><circle cx="850" cy="395.3" r="10"/></g>
@@ -577,7 +577,7 @@ requestAnimationFrame(loop)
 <p class="label mono" style="position:absolute; left:670px; top:500px; width:60px; text-align:center">4</p>
 <p class="label mono" style="position:absolute; left:820px; top:500px; width:60px; text-align:center">5</p>
 <p class="label" style="position:absolute; left:100px; top:540px; width:760px; text-align:center">Compression round</p>
-<p class="label fd" style="--i:6; position:absolute; left:580px; top:300px; width:300px; color:#1C6B6B"><b>Floor w<sup>σ</sup></b> for testing lists</p>
+<p class="label fd" style="--i:6; position:absolute; left:580px; top:330px; width:300px; color:#1C6B6B"><b>Floor w<sup>σ</sup></b> for testing lists</p>
 <p class="label fd" style="--i:10; position:absolute; left:130px; top:440px; width:420px; color:#8A5A00"><b>Below the floor: impossible</b></p>
 </div>
 <div class="col grow" style="gap:22px">
@@ -585,7 +585,7 @@ requestAnimationFrame(loop)
 <p class="eq in" style="--i:3">x<sub>j+1</sub> ≤ h<sup>−γ</sup> x<sub>j</sub> + h<sup>η</sup></p>
 <p class="body in" style="--i:4">After a fixed number of rounds (more than 2/γ), the cost is O(w<sup>η</sup>). The floor is w<sup>σ</sup>, and η was chosen below σ.</p>
 <p class="body in" style="--i:5">Each round multiplies the number of lists, so the floor must hold for any number of lists up to 2<sup>w</sup>. It does.</p>
-<p class="cite in" style="--i:6">Chart: w = 64, γ = 1/2, η = 0.3, σ = 0.6, chosen to show the shape. The paper’s constants exist but are not explicit.</p>
+<p class="cite in" style="--i:6">Chart: w = 64, γ = 1/2, η = 0.3, σ = 0.45, chosen to show the shape. The paper’s constants exist but are not explicit.</p>
 </div>
 </div>
 <p class="foot">OpenAI · The matrix multiplication exponent is nine fourths (2026), Section 2.2</p>
@@ -666,7 +666,7 @@ requestAnimationFrame(loop)
 <div style="width:900px; height:600px; flex-shrink:0"></div>
 <div class="col grow" style="gap:20px">
 <p class="body in" style="--i:2"><b class="strong">A compressed network</b> must look up entries of small tables for many copies at once.</p>
-<p class="body in" style="--i:3"><b class="strong">One query alone</b> costs as much as the table: 2<sup>u</sup> for u index bits.</p>
+<p class="body in" style="--i:3"><b class="strong">One query alone</b> can cost as much as the table: 2<sup>u</sup> for u index bits.</p>
 <p class="body in" style="--i:4"><b class="strong">A batch</b> can be sorted together with the table, read off, and sorted back.</p>
 <p class="lead fragment">Under the hypothesis ω &lt; 9/4, the paper sorts 2<sup>u</sup> records of width O(u) at O(u<sup>p</sup>) each, with p &lt; 2. Because collisions control the <i>square</i> of a leg width, p &lt; 2 is what makes compression pay.</p>
 </div>
@@ -691,7 +691,7 @@ requestAnimationFrame(loop)
 <p class="tag">Step 2 · Finite specialization</p>
 <h3 class="cardtitle">A saving survives reduction</h3>
 <p class="body">A saving at one size is a finite list of polynomial identities. Their coefficients generate a ring; reduce it modulo a maximal ideal.</p>
-<p class="body">Zariski’s lemma makes that residue field finite, and the identities still hold there.</p>
+<p class="body">Zariski’s lemma, plus an integrality argument in characteristic 0, makes that residue field finite, and the identities still hold there.</p>
 <p class="body">So ω &lt; 9/4 over any field would give ω &lt; 9/4 over some finite field, which the list argument rules out.</p>
 </div>
 </div>
@@ -750,7 +750,7 @@ requestAnimationFrame(loop)
 </div>
 <div class="card in" style="--i:4; gap:8px">
 <h3 class="cardtitle">Rectangular products</h3>
-<p class="body">Rank of T<sub>a,b,c</sub> ≥ max{ab, bc, ca, (abc)<sup>3/4</sup>}, so the dual exponent satisfies 1/2 ≤ α ≤ 2/3.</p>
+<p class="body">Rank of T<sub>a,b,c</sub> ≥ max{ab, bc, ca, (abc)<sup>3/4</sup>}, so α ≤ 2/3; with a known algorithm, 1/2 ≤ α ≤ 2/3.</p>
 </div>
 <div class="card in" style="--i:5; gap:8px">
 <h3 class="cardtitle">Divisions don’t help</h3>
@@ -772,8 +772,8 @@ requestAnimationFrame(loop)
 <div class="row" style="gap:56px">
 <div class="col grow" style="gap:24px">
 <p class="body in" style="--i:1"><b class="strong">In scope:</b> division-free programs that must compute the product as a formal polynomial identity, over every field, including finite ones.</p>
-<p class="body in" style="--i:2"><b class="strong">Stated there:</b> ω(F) = 9/4 and the dual exponent α(F) = 1/2, together with the related papers, plus an exact formula for every rectangular exponent.</p>
-<p class="body in" style="--i:3"><b class="strong">On paper only:</b> circuits that may divide. The extension uses the bilinearization step, which loses the factor ½.</p>
+<p class="body in" style="--i:2"><b class="strong">Stated there:</b> ω(F) = 9/4, plus, from the Lean scope covering four related papers, α(F) = 1/2 and an exact formula for every rectangular exponent. This paper alone gives 1/2 ≤ α ≤ 2/3.</p>
+<p class="body in" style="--i:3"><b class="strong">On paper only:</b> circuits that may divide. The bilinearization lemma handles them, at a cost of a factor 2 in gates and nothing in the exponent.</p>
 </div>
 <div class="card in" style="--i:4; width:760px; gap:14px">
 <p class="tag">Rectangular exponent, weights x ≥ y ≥ z &gt; 0</p>

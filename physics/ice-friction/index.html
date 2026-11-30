@@ -232,7 +232,7 @@ requestAnimationFrame(loop)
 <tr><td style="color:#44566A">Canale et al., 2019</td><td>A viscous film, up to 100× more viscous than bulk water</td></tr>
 <tr><td style="color:#44566A">Liefferink et al., 2021</td><td>Ploughing; friction hardly sensitive to frictional heating</td></tr>
 <tr><td style="color:#44566A">Baran et al., 2022–24</td><td>Shear thinning and slip; heating plays a minor role</td></tr>
-<tr><td style="color:#44566A">Atila et al., 2025</td><td>Sliding itself turns the surface into a ~10 nm liquid-like film</td></tr>
+<tr><td style="color:#44566A">Atila et al., 2025</td><td>Ice on ice: sliding itself makes a ~10 nm liquid-like film, with negligible heating</td></tr>
 </table>
 <p class="lead in" style="--i:4">The paper’s starting point: <b>no consensus</b> on why ice is so slippery.</p>
 <p class="foot">Bore, Persson and Sveinsson · Phys. Rev. Lett. 137, 216201 (2026)</p>
@@ -259,7 +259,7 @@ requestAnimationFrame(loop)
 <div class="step in" style="--i:5; border:2px solid #E46F2E">
 <p class="stepnum" style="background:#E46F2E; color:#0B1D2B">3</p>
 <h3 class="cardtitle">Add frictional heating</h3>
-<p class="label">Heat made at 0.5 mm ice contacts raises their temperature</p>
+<p class="label">Heat made at small pebble contacts raises their temperature</p>
 </div>
 <div class="arrowbox in" style="--i:6"><x-shape kind="arrow-right" style="width:44px; height:22px; background:#5A6B7D"></x-shape></div>
 <div class="step in" style="--i:7">
@@ -268,7 +268,7 @@ requestAnimationFrame(loop)
 <p class="label">The friction coefficient, against 88 measurements from five experiments</p>
 </div>
 </div>
-<p class="body in" style="--i:8; width:1400px">Only one number comes from experiment: the friction floor at very low speed. Everything else is simulated or taken from textbook material properties.</p>
+<p class="body in" style="--i:8; width:1400px">Of the friction law’s four parameters, only the slow-speed floor is fitted to experiment. Ice hardness and contact size come from published measurements; the rest is simulated.</p>
 <p class="foot">Bore, Persson and Sveinsson · Phys. Rev. Lett. 137, 216201 (2026)</p>
 </section>
 
@@ -417,7 +417,7 @@ requestAnimationFrame(loop)
 </div>
 <div class="col grow" style="gap:24px">
 <p class="body in" style="--i:2"><b class="strong">Colder means stickier.</b> Friction scales as (1 − T/T<sub>m</sub>)<sup>0.61</sup> and vanishes at the melting point.</p>
-<p class="body in" style="--i:3"><b class="strong">Faster means stickier.</b> Friction climbs from a slow floor of 59 MPa toward 391 MPa, switching over around 0.5 m/s.</p>
+<p class="body in" style="--i:3"><b class="strong">Faster means stickier.</b> The speed factor rises from σ<sub>c</sub> = 59 MPa to σ<sub>k</sub> = 391 MPa, about 6.6×, switching over around 0.5 m/s.</p>
 <div class="card in" style="--i:4; gap:8px">
 <p class="label">Eq. 1, fitted to the simulations</p>
 <p class="eq">σ<sub>f</sub> = σ<sub>k</sub>(1 − T/T<sub>m</sub>)<sup>β</sup> ×<br>[1 − (1 − σ<sub>c</sub>/σ<sub>k</sub>)e<sup>−v/v<sub>k</sub></sup>]</p>
@@ -480,7 +480,7 @@ requestAnimationFrame(loop)
 </g>
 <g stroke="#0B1D2B" stroke-width="3"><line x1="420" y1="440" x2="480" y2="440"/><line x1="420" y1="428" x2="420" y2="452"/><line x1="480" y1="428" x2="480" y2="452"/></g>
 </svg>
-<p class="label" style="position:absolute; left:24px; top:16px; width:600px"><b>Glass slider</b>, moving left</p>
+<p class="label" style="position:absolute; left:24px; top:16px; width:600px"><b>Granite slider</b> in the heat model, moving left</p>
 <p class="label" style="position:absolute; left:24px; top:96px; width:360px; color:#EEF3F6">Heat into the slider: s(v)</p>
 <p class="label" style="position:absolute; left:24px; top:536px; width:420px; color:#0B1D2B"><b>Ice pebbles</b>, the only contacts</p>
 <p class="label" style="position:absolute; left:500px; top:426px; width:380px; color:#0B1D2B">Contact radius R<sub>p</sub> = 0.5 mm</p>
@@ -527,7 +527,7 @@ function draw(lv){
   var gr=g.createRadialGradient(cx,cy+4*S,0,cx,cy+4*S,90*S),col=mix([124,192,234],[228,111,46],u);
   gr.addColorStop(0,col);gr.addColorStop(1,&#x27;rgba(11,29,43,0)&#x27;);g.fillStyle=gr;g.globalAlpha=.35+.65*u;g.fillRect(cx-90*S,cy-86*S,180*S,180*S);g.globalAlpha=1;
   g.fillStyle=col;g.beginPath();g.ellipse(cx,cy+2*S,46*S,9*S,0,0,6.2832);g.fill();
-  txt(&#x27;Glass slider&#x27;,sx+14*S,H*.16+36*S,24,&#x27;#EEF3F6&#x27;,&#x27;600&#x27;);
+  txt(&#x27;Granite slider&#x27;,sx+14*S,H*.16+36*S,24,&#x27;#EEF3F6&#x27;,&#x27;600&#x27;);
   txt(&#x27;Ice at −10 °C&#x27;,sx+14*S,H-20*S,24,&#x27;#0B1D2B&#x27;,&#x27;600&#x27;);
   /* readouts */
   var rx=W*.335,ry=H*.13;
@@ -656,7 +656,7 @@ requestAnimationFrame(loop)
 <div class="col" style="gap:40px; width:520px">
 <div class="col in" style="--i:1; gap:4px">
 <p class="num hot">≈ 10×</p>
-<p class="body">thicker film from 0.1 to 10 m/s at full scale, against only 2.4–3.8× in the nanoscale runs.</p>
+<p class="body">thicker film at full scale as speed rises from 0.1 to 10 m/s. At a fixed contact temperature, speed alone gives 2.4–3.8×.</p>
 </div>
 <div class="col in" style="--i:2; gap:4px">
 <p class="num hot">≈ 100×</p>
@@ -665,10 +665,10 @@ requestAnimationFrame(loop)
 </div>
 <div class="col grow" style="gap:20px">
 <div class="fig in" style="--i:3">
-<img src="img/fig2.png" alt="Paper Fig. 2: (a) premelting film thickness and (b) film viscosity against sliding velocity. Dashed nanoscale curves change little; solid macroscale curves show thickness rising toward 10 to 20 nanometres and viscosity falling by about two orders of magnitude." style="width:816px; height:400px; object-fit:contain">
+<img src="img/fig2.png" alt="Paper Fig. 2: (a) premelting film thickness and (b) film viscosity against sliding velocity. Dashed nanoscale curves change less; solid macroscale curves show thickness rising to about 10 to 30 nanometres and viscosity falling by about two orders of magnitude." style="width:816px; height:400px; object-fit:contain">
 <p class="cite">Paper, Fig. 2. Dashed: nanoscale. Solid: with frictional heating. Colour: temperature.</p>
 </div>
-<p class="body in" style="--i:4">At 10 m/s the contact warms from −19 °C to −1 °C, which alone thickens the film by about 3×. Thicker and runnier together is what drops the friction.</p>
+<p class="body in" style="--i:4">At 10 m/s, warming the contact from −19 °C to −1 °C alone thickens the film by a further ~3×. Thicker and runnier together is what drops the friction.</p>
 </div>
 </div>
 <p class="foot">Bore, Persson and Sveinsson · Phys. Rev. Lett. 137, 216201 (2026) · CC BY 4.0</p>
@@ -677,7 +677,7 @@ requestAnimationFrame(loop)
 <section id="robust" data-page="14" class="s" data-transition="fade">
 <div class="head">
 <p class="eyebrow">How sure is this?</p>
-<h2 class="title">It holds across models, crystal faces and loads</h2>
+<h2 class="title">Friction holds across models, crystal faces and loads</h2>
 </div>
 <div class="grid3">
 <div class="card in" style="--i:1">
@@ -693,12 +693,12 @@ requestAnimationFrame(loop)
 <div class="card in" style="--i:3">
 <p class="num cold">0.93</p>
 <h3 class="cardtitle">Other loads</h3>
-<p class="body">Friction stress barely moves between 0.1 and 100 MPa of contact pressure.</p>
+<p class="body">Friction stress barely moves between 0.1 and 100 MPa, except at high temperature beyond the hardness of ice.</p>
 </div>
 </div>
 <div class="row in" style="--i:5; align-items:baseline; gap:32px">
 <p class="label" style="width:300px">R² between the two runs being compared.</p>
-<p class="body grow"><b class="strong">Most sensitive input:</b> the size of the ice contacts. Across the range measured on real pebbled ice, agreement with experiment stays at R²<sub>log</sub> ≈ 0.8 or better.</p>
+<p class="body grow"><b class="strong">Most sensitive input:</b> the size of the ice contacts. Across the range measured on real pebbled ice, agreement with experiment stays at R²<sub>log</sub> ≈ 0.8 or better. Film thickness is more model-sensitive: force-field films are about 1.6× thicker.</p>
 </div>
 <p class="foot">Bore, Persson and Sveinsson · Phys. Rev. Lett. 137, 216201 (2026)</p>
 </section>
@@ -719,7 +719,7 @@ requestAnimationFrame(loop)
 <h3 class="cardtitle">Pressure melting</h3>
 <p class="cite">Joly, 1887</p>
 <p class="pill pill-no fragment">Not needed</p>
-<p class="body fragment">Friction barely changes from 0.1 to 100 MPa. Ice contacts flow plastically before pressure can melt them.</p>
+<p class="body fragment">Friction barely changes from 0.1 to 100 MPa, except beyond the hardness of ice. It was already thought unlikely: contacts usually yield plastically first.</p>
 </div>
 <div class="card in" style="--i:3; border:2px solid #E46F2E">
 <h3 class="cardtitle">Frictional heating</h3>
@@ -735,7 +735,7 @@ requestAnimationFrame(loop)
 <section id="walk" data-page="16" class="heat statement" data-transition="fade">
 <p class="eyebrow fd">What it means for walking on ice</p>
 <p class="hero in" style="--i:1">0.1 m/s</p>
-<p class="lead in" style="--i:3; width:1400px">“Slow, careful steps below 0.1 m s⁻¹ retain grip, but rapid scuffing to regain grip ends in catastrophe.”</p>
+<p class="lead in" style="--i:3; width:1400px">“…slow, careful steps below 0.1 m s⁻¹ retain grip, but rapid scuffing to regain grip ends in catastrophe.”</p>
 <p class="body in" style="--i:5; width:1300px; color:#0B1D2B">Moving about a millimetre at that speed is enough to warm the contact and make friction drop sharply.</p>
 <p class="foot" style="color:#0B1D2B">Bore, Persson and Sveinsson · Phys. Rev. Lett. 137, 216201 (2026)</p>
 </section>
@@ -753,7 +753,7 @@ requestAnimationFrame(loop)
 <div class="arrowbox in" style="--i:2"><x-shape kind="arrow-right" style="width:40px; height:20px; background:#8DA2B4"></x-shape></div>
 <div class="card in" style="--i:3; flex:1">
 <p class="tag">2</p>
-<p class="body"><b class="strong">Sliding makes heat</b> at a few 0.5 mm contacts.</p>
+<p class="body"><b class="strong">Sliding makes heat</b> at a few small contacts.</p>
 </div>
 <div class="arrowbox in" style="--i:4"><x-shape kind="arrow-right" style="width:40px; height:20px; background:#8DA2B4"></x-shape></div>
 <div class="card in" style="--i:5; flex:1">
@@ -771,7 +771,7 @@ requestAnimationFrame(loop)
 <p class="body"><b class="strong">Friction falls</b> as speed rises, as experiments show.</p>
 </div>
 </div>
-<p class="body in" style="--i:11; width:1400px">Simulation alone misses step 3. Adding heat, with one number taken from experiment, reproduces 88 measurements.</p>
+<p class="body in" style="--i:11; width:1400px">Simulation alone misses step 3. Adding heat reproduces 88 measurements, including 55 held out of every fit.</p>
 <p class="foot">Bore, Persson and Sveinsson · Phys. Rev. Lett. 137, 216201 (2026)</p>
 </section>
 
@@ -783,7 +783,7 @@ requestAnimationFrame(loop)
 <div class="grid2">
 <div class="card in" style="--i:1">
 <h3 class="cardtitle">Other materials</h3>
-<p class="body">Metals carry heat away far better, which would weaken the heating feedback. Ice on ice also differs.</p>
+<p class="body">Metals carry heat away far better, which would change the heating feedback. Ice on ice also differs.</p>
 </div>
 <div class="card in" style="--i:2">
 <h3 class="cardtitle">Surface chemistry</h3>

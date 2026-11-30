@@ -64,7 +64,7 @@ svg.plot{width:100%;height:auto;display:block;touch-action:none;cursor:crosshair
 <header>
   <p class="eyebrow"><a href="../" style="color:inherit">← Slides</a> · After Bore, Persson &amp; Sveinsson, Phys. Rev. Lett. 137, 216201 (2026)</p>
   <h1>Ice Friction Explorer</h1>
-  <p class="lede">A glass slider on ice touches it only at small pebbles. Sliding heats those contacts, and warmer contacts slip more easily. Change the speed and the ice temperature to see how far the contact warms, and what that does to friction.</p>
+  <p class="lede">A stone slider on ice touches it only at small pebbles. Sliding heats those contacts, and warmer contacts slip more easily. Change the speed and the ice temperature to see how far the contact warms, and what that does to friction.</p>
 </header>
 
 <div class="grid">
@@ -88,7 +88,7 @@ svg.plot{width:100%;height:auto;display:block;touch-action:none;cursor:crosshair
     <div class="ctl">
       <label for="rp">Contact radius <output id="rpOut"></output></label>
       <input id="rp" type="range" min="0.2" max="2" step="0.05" value="0.5">
-      <p class="hint">The paper uses 0.5 mm, typical of pebbled curling ice. Bigger contacts trap more heat.</p>
+      <p class="hint">The paper uses 0.5 mm, chosen to give the mid-contact temperature for curling pebbles about 2 mm across. Bigger contacts trap more heat.</p>
     </div>
     <label class="toggle"><input id="heat" type="checkbox" checked> Frictional heating</label>
     <p class="hint">Turn it off to see the nanoscale law on its own, with the contact held at the ice temperature.</p>
@@ -96,7 +96,7 @@ svg.plot{width:100%;height:auto;display:block;touch-action:none;cursor:crosshair
 
   <section class="panel" aria-label="The contact">
     <div class="stage">
-      <canvas id="scene" width="640" height="400" aria-label="Side view of the glass slider on an ice pebble; the contact glows warmer as its temperature rises"></canvas>
+      <canvas id="scene" width="640" height="400" aria-label="Side view of the granite slider on an ice pebble; the contact glows warmer as its temperature rises"></canvas>
       <div class="reads">
         <div class="read"><span class="k">Contact temperature</span><span class="v hot" id="rT"></span><span class="s" id="rDT"></span></div>
         <div class="read"><span class="k">Friction coefficient μ</span><span class="v" id="rMu"></span><span class="s" id="rMuN"></span></div>
@@ -193,7 +193,7 @@ function drawScene(r){var W=cv.width,H=cv.height,u=Math.min(1,Math.max(0,(r.T-st
   var col=mix([124,192,234],[228,111,46],u),gr=cx.createRadialGradient(W/2,base,0,W/2,base,pr*1.6);
   gr.addColorStop(0,col);gr.addColorStop(1,'rgba(0,0,0,0)');cx.globalAlpha=.25+.7*u;cx.fillStyle=gr;cx.fillRect(W/2-pr*1.6,base-pr*1.6,pr*3.2,pr*3.2);cx.globalAlpha=1;
   cx.fillStyle=col;cx.beginPath();cx.ellipse(W/2,base+1,pr*.62,7,0,0,6.2832);cx.fill();
-  cx.font='600 15px Inter,system-ui,sans-serif';cx.fillStyle='#EEF3F6';cx.fillText('Glass slider',14,top+24);
+  cx.font='600 15px Inter,system-ui,sans-serif';cx.fillStyle='#EEF3F6';cx.fillText('Granite slider',14,top+24);
   cx.fillStyle='#0B1D2B';cx.fillText('Ice pebble, '+fmtT(st.T0).replace('≈ ',''),14,H-14);
   cx.fillStyle=css('--fg');cx.font='600 14px "JetBrains Mono",monospace';cx.textAlign='center';cx.fillText('contact '+(2*st.Rp*1e3).toFixed(1)+' mm across',W/2,base+50);cx.textAlign='left'}
 function verdictText(r){if(!st.heat)return'Without heating, friction rises with speed, from '+fmtMu(sf(1e-5,st.T0)/sP)+' when very slow to '+fmtMu(r.muN)+' here. Measured friction does the opposite.';

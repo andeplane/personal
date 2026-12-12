@@ -1,5 +1,75 @@
 [
   {
+    "id": "rde01-cabinet-numbered-black-20261212-a1",
+    "buildId": "RDE-01",
+    "project": "ENIGMA R.D.E.",
+    "title": "Machine 1 O01 and O02 back panels and P06 letter grille",
+    "printer": "Bambu Lab X2D",
+    "jobName": "RDE01_CABINET_20261212_6f55976b_A1.gcode.3mf",
+    "releaseJobId": "rde01-cabinet-numbered-black",
+    "plate": 1,
+    "material": "Black PLA",
+    "color": "#000000",
+    "nozzleMm": 0.4,
+    "layerHeightMm": 0.15,
+    "layers": 57,
+    "recordedAt": "2026-12-12T20:45:28.823365+00:00",
+    "updatedAt": "2026-12-12T20:46:15.826927+00:00",
+    "startedAt": "2026-12-12T20:46:15.826927+00:00",
+    "finishedAt": null,
+    "status": "printing",
+    "actualSeconds": null,
+    "actualGrams": null,
+    "estimatedSeconds": 19479,
+    "estimatedGrams": 101.24,
+    "estimatedMeters": 33.94,
+    "preview": "assets/rde01-cabinet-numbered-black-20261212-a1/first-layer.png",
+    "layout": "assets/rde01-cabinet-numbered-black-20261212-a1/first-layer.png",
+    "previewCaption": "Exact first-layer toolpaths for all three cabinet pieces.",
+    "layoutCaption": "Top-down first-layer layout from the audited slice.",
+    "snapshots": [],
+    "partRevisions": [
+      {
+        "partNumber": "ZG500098",
+        "sourceFilename": "ZG500098 Letter Grill HDM v54.stl",
+        "revision": "STL-0bb10e9ea4ca021680fefdb1dc0f2cf6db36e73e0fd60a7aff2096403b3f1c7d",
+        "quantity": 1,
+        "carvedPartNumber": "P06",
+        "supportMaterial": "none"
+      },
+      {
+        "partNumber": "ZG500090",
+        "sourceFilename": "ZG500090 Back Plate HDM v11 - right.stl",
+        "revision": "STL-d35fffcd3d63c80d6d4609530be5c456facb4e81007d8f2d7f07731a93624cd7",
+        "quantity": 1,
+        "carvedPartNumber": "O01",
+        "supportMaterial": "none"
+      },
+      {
+        "partNumber": "ZG500090",
+        "sourceFilename": "ZG500090 Back Plate HDM v11 - left.stl",
+        "revision": "STL-aeddb520a433fc78969ecfc7214db051b840c7de7c2d26a8db1fdf6555a23af8",
+        "quantity": 1,
+        "carvedPartNumber": "O02",
+        "supportMaterial": "none"
+      }
+    ],
+    "parts": [
+      "P06 · ZG500098 Letter Grill HDM v54.stl · quantity 1",
+      "O01 · ZG500090 Back Plate HDM v11 - right.stl · quantity 1",
+      "O02 · ZG500090 Back Plate HDM v11 - left.stl · quantity 1"
+    ],
+    "source": {
+      "file": "RDE01_CABINET_20261212_6f55976b_A1.gcode.3mf",
+      "sha256": "6f55976b3bc675ce96078bfacdc8aa0ca431ddda1e739c46c1ea1ffb51404811",
+      "gcodeSha256": "cecdf02184e394cf2e2f80b92c99d17811066a0050075d267b3d4a29554db706",
+      "editableSha256": "c231ed4757e129f5a41b43d55ee656ed279a1fbc812bc4196abdcb78bbf24a8f",
+      "sourceCommit": "929547cd649e74f58f6cdff03274c092f122d273",
+      "evidence": "Exact staged plate matched a byte-identical printer storage readback. Owner selected this reserve for the next run. The printer accepted plate 1 and reported the exact unique job RUNNING at the recorded start observation."
+    },
+    "notes": "Black PLA only, with a 5 mm brim and no supports. The slicer estimates are separate from measured time or usage."
+  },
+  {
     "id": "rde01-a05-a02-top-repair-20261211-a1",
     "buildId": "RDE-01",
     "project": "ENIGMA R.D.E.",
@@ -14,10 +84,10 @@
     "layerHeightMm": 0.2,
     "layers": 285,
     "recordedAt": "2026-12-10T23:33:42.235834+00:00",
-    "updatedAt": "2026-12-10T23:33:42.235834+00:00",
+    "updatedAt": "2026-12-12T20:43:19.724485+00:00",
     "startedAt": "2026-12-10T23:33:02.866893+00:00",
     "finishedAt": null,
-    "status": "printing",
+    "status": "completed",
     "actualSeconds": null,
     "actualGrams": null,
     "estimatedSeconds": 12151,
@@ -48,9 +118,16 @@
       "gcodeSha256": "105aa72105c962945623b7ad66dc49efea0a3f0d8e0f65d0dc7a4eedb238c444",
       "editableSha256": "212f9779f7bccb3c0e6209efb7cf5273b4854aed69c1ae2265b0b287068c2213",
       "sourceCommit": "d911d02a70322c73d4a627374cc27cbeef733c98",
-      "evidence": "The printer returned matching uploaded bytes and acknowledged the exact filename, plate MD5 and material mapping. Status then reported RUNNING. Bed clearance was physically confirmed by the owner. No usable camera frame was available at start."
+      "evidence": "The printer returned matching uploaded bytes and acknowledged the exact filename, plate MD5 and material mapping. Status then reported RUNNING. Bed clearance was physically confirmed by the owner. No usable camera frame was available at start. The exact same job was observed at FINISH, layer 285 of 285, with no print error. The camera did not return a usable image at finish."
     },
-    "notes": "Black PLA 23.24 g and PVA 15.00 g estimated. The A02 cap is a partial repair and does not count as a replacement quadrant. Fit and cleanup remain unverified."
+    "notes": "Black PLA 23.24 g and PVA 15.00 g estimated. The A02 cap is a partial repair and does not count as a replacement quadrant. Fit and cleanup remain unverified. The printer reported completion. No exact end time, elapsed runtime, or measured usage was recovered. Physical fit and cleanup remain unverified.",
+    "terminalEvidence": {
+      "printerState": "FINISH",
+      "observedAt": "2026-12-11T04:13:27.667334+00:00",
+      "layer": 285,
+      "totalLayers": 285,
+      "printError": 0
+    }
   },
   {
     "id": "rde01-baseplate-i-pva-20261125-a1",

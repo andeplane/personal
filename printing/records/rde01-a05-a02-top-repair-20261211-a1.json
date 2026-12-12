@@ -13,10 +13,10 @@
   "layerHeightMm": 0.2,
   "layers": 285,
   "recordedAt": "2026-12-10T23:33:42.235834+00:00",
-  "updatedAt": "2026-12-10T23:33:42.235834+00:00",
+  "updatedAt": "2026-12-12T20:43:19.724485+00:00",
   "startedAt": "2026-12-10T23:33:02.866893+00:00",
   "finishedAt": null,
-  "status": "printing",
+  "status": "completed",
   "actualSeconds": null,
   "actualGrams": null,
   "estimatedSeconds": 12151,
@@ -47,7 +47,14 @@
     "gcodeSha256": "105aa72105c962945623b7ad66dc49efea0a3f0d8e0f65d0dc7a4eedb238c444",
     "editableSha256": "212f9779f7bccb3c0e6209efb7cf5273b4854aed69c1ae2265b0b287068c2213",
     "sourceCommit": "d911d02a70322c73d4a627374cc27cbeef733c98",
-    "evidence": "The printer returned matching uploaded bytes and acknowledged the exact filename, plate MD5 and material mapping. Status then reported RUNNING. Bed clearance was physically confirmed by the owner. No usable camera frame was available at start."
+    "evidence": "The printer returned matching uploaded bytes and acknowledged the exact filename, plate MD5 and material mapping. Status then reported RUNNING. Bed clearance was physically confirmed by the owner. No usable camera frame was available at start. The exact same job was observed at FINISH, layer 285 of 285, with no print error. The camera did not return a usable image at finish."
   },
-  "notes": "Black PLA 23.24 g and PVA 15.00 g estimated. The A02 cap is a partial repair and does not count as a replacement quadrant. Fit and cleanup remain unverified."
+  "notes": "Black PLA 23.24 g and PVA 15.00 g estimated. The A02 cap is a partial repair and does not count as a replacement quadrant. Fit and cleanup remain unverified. The printer reported completion. No exact end time, elapsed runtime, or measured usage was recovered. Physical fit and cleanup remain unverified.",
+  "terminalEvidence": {
+    "printerState": "FINISH",
+    "observedAt": "2026-12-11T04:13:27.667334+00:00",
+    "layer": 285,
+    "totalLayers": 285,
+    "printError": 0
+  }
 }

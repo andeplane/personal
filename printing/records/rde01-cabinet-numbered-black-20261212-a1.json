@@ -13,10 +13,10 @@
   "layerHeightMm": 0.15,
   "layers": 57,
   "recordedAt": "2026-12-12T20:45:28.823365+00:00",
-  "updatedAt": "2026-12-12T20:46:15.826927+00:00",
+  "updatedAt": "2026-12-13T02:55:38.818217+00:00",
   "startedAt": "2026-12-12T20:46:15.826927+00:00",
   "finishedAt": null,
-  "status": "printing",
+  "status": "completed",
   "actualSeconds": null,
   "actualGrams": null,
   "estimatedSeconds": 19479,
@@ -26,7 +26,20 @@
   "layout": "assets/rde01-cabinet-numbered-black-20261212-a1/first-layer.png",
   "previewCaption": "Exact first-layer toolpaths for all three cabinet pieces.",
   "layoutCaption": "Top-down first-layer layout from the audited slice.",
-  "snapshots": [],
+  "snapshots": [
+    {
+      "src": "assets/rde01-cabinet-numbered-black-20261212-a1/camera-layer-29.jpg",
+      "capturedAt": "2026-12-13T01:43:12+00:00",
+      "sha256": "7ab366a14e6dd0ace2020d8e17203e45027cf3c35ddfc29d8ee67fda22adbf8c",
+      "caption": "Black PLA cabinet pieces on the bed during printing. The grille apertures and the two back panels are visible."
+    },
+    {
+      "src": "assets/rde01-cabinet-numbered-black-20261212-a1/camera-finished.jpg",
+      "capturedAt": "2026-12-13T02:38:04+00:00",
+      "sha256": "88a495182092a979577d6b83d4af729ed3a5b087217da5362c5afc743b3429c5",
+      "caption": "Terminal camera frame shows the two black PLA back panels and letter grille on the bed after the printer reported FINISH."
+    }
+  ],
   "partRevisions": [
     {
       "partNumber": "ZG500098",
@@ -64,7 +77,14 @@
     "gcodeSha256": "cecdf02184e394cf2e2f80b92c99d17811066a0050075d267b3d4a29554db706",
     "editableSha256": "c231ed4757e129f5a41b43d55ee656ed279a1fbc812bc4196abdcb78bbf24a8f",
     "sourceCommit": "929547cd649e74f58f6cdff03274c092f122d273",
-    "evidence": "Exact staged plate matched a byte-identical printer storage readback. Owner selected this reserve for the next run. The printer accepted plate 1 and reported the exact unique job RUNNING at the recorded start observation."
+    "evidence": "Exact staged plate matched a byte-identical printer storage readback. The controller selected the shorter cabinet reserve. The owner confirmed bed clearance. There was no specific approval of the timing exception. The printer accepted plate 1 and reported the exact unique job RUNNING at the recorded start observation. The exact accepted job reported FINISH at layer 57 of 57 with zero print error. A fresh terminal frame shows all three parts on the bed."
   },
-  "notes": "Black PLA only, with a 5 mm brim and no supports. The slicer estimates are separate from measured time or usage."
+  "notes": "Black PLA only, with a 5 mm brim and no supports. The printer reported FINISH at 03:38 Oslo time, about 5 h 52 min after RUNNING was first observed. Exact end time, metered runtime and measured filament usage were unavailable. Physical fit and cleanup remain unverified.",
+  "terminalEvidence": {
+    "printerState": "FINISH",
+    "observedAt": "2026-12-13T02:38:00.688005+00:00",
+    "layer": 57,
+    "totalLayers": 57,
+    "printError": 0
+  }
 }

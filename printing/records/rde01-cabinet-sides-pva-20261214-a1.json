@@ -1,0 +1,68 @@
+{
+  "id": "rde01-cabinet-sides-pva-20261214-a1",
+  "buildId": "RDE-01",
+  "project": "ENIGMA R.D.E.",
+  "title": "Machine 1 O03 and O05 front side panels",
+  "printer": "Bambu Lab X2D",
+  "jobName": "RDE01_SIDES_20261214_39570f07_A1.gcode.3mf",
+  "releaseJobId": "rde01-cabinet-sides-pva",
+  "plate": 1,
+  "material": "Black PLA and PVA support",
+  "color": "#000000",
+  "nozzleMm": 0.4,
+  "layerHeightMm": 0.125,
+  "layers": 669,
+  "recordedAt": "2026-12-14T14:45:03.935006+00:00",
+  "updatedAt": "2026-12-14T14:53:22.751732+00:00",
+  "startedAt": "2026-12-14T14:47:27.583805+00:00",
+  "finishedAt": null,
+  "status": "printing",
+  "actualSeconds": null,
+  "actualGrams": null,
+  "estimatedSeconds": 33345,
+  "estimatedGrams": 92.74,
+  "estimatedMeters": 30.885,
+  "preview": "assets/rde01-cabinet-sides-pva-20261214-a1/plate_1.png",
+  "layout": "assets/rde01-cabinet-sides-pva-20261214-a1/top_1.png",
+  "previewCaption": "Exact plate 1 slicer preview.",
+  "layoutCaption": "Top view from the same slice.",
+  "snapshots": [
+    {
+      "src": "assets/rde01-cabinet-sides-pva-20261214-a1/camera.jpg",
+      "capturedAt": "2026-12-14T14:53:03+00:00",
+      "sha256": "d019ddbbf0c6582d0d3972a5f8306cebf30594c4b8c98cd60b090b9ef922dc8d",
+      "caption": "The toolhead is over the bed during startup. The printer reports RUNNING at layer zero. First-layer adhesion is unverified."
+    }
+  ],
+  "partRevisions": [
+    {
+      "partNumber": "ZG500091",
+      "sourceFilename": "ZG500091 Side Plates Left HDM v22 - front.stl",
+      "revision": "STL-7b060a028ad3451f26a35bb3188f51b4d325a12234e235efbf7d5e9d2525055f",
+      "quantity": 1,
+      "carvedPartNumber": "O03",
+      "supportMaterial": "PVA"
+    },
+    {
+      "partNumber": "ZG500092",
+      "sourceFilename": "ZG500092 Side Plates Right HDM v22 - front.stl",
+      "revision": "STL-1c76a4f36771eafa3f9d873f083fff4418675a5f93786ecb4f3918894ebeefc8",
+      "quantity": 1,
+      "carvedPartNumber": "O05",
+      "supportMaterial": "PVA"
+    }
+  ],
+  "parts": [
+    "O03 · ZG500091 Side Plates Left HDM v22 - front.stl · quantity 1",
+    "O05 · ZG500092 Side Plates Right HDM v22 - front.stl · quantity 1"
+  ],
+  "source": {
+    "file": "RDE01_SIDES_20261214_39570f07_A1.gcode.3mf",
+    "sha256": "39570f07834ea6bd73d17e38a249d1a714e1a1d196b4eff905d7d8a40d74cf18",
+    "gcodeSha256": "49a0bb61c065777135e0c5c1cbdd77fb047ba4543c13883d866cc1e7d44cf36f",
+    "editableSha256": "9a9fb0d0f51024403987cc5383b9cc8847bf1fe8fbccb549722acb3730df6275",
+    "sourceCommit": "a019bb97ad38dae77b689928a90675f3d092b438",
+    "evidence": "Plate 1 passed exact upload readback. Printer accepted the matching job and reported RUNNING. Start time records the first preserved RUNNING observation."
+  },
+  "notes": "First layer 0.25 mm, 9 mm brim, grid PVA, no prime tower. PLA 66.52 g and PVA 26.21 g rounded separately. Physical fit and cleanup unverified."
+}

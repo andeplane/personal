@@ -14,10 +14,10 @@
     "layerHeightMm": 0.125,
     "layers": 669,
     "recordedAt": "2026-12-14T14:45:03.935006+00:00",
-    "updatedAt": "2026-12-14T14:53:22.751732+00:00",
+    "updatedAt": "2026-12-14T15:57:18.415413+00:00",
     "startedAt": "2026-12-14T14:47:27.583805+00:00",
     "finishedAt": null,
-    "status": "printing",
+    "status": "paused",
     "actualSeconds": null,
     "actualGrams": null,
     "estimatedSeconds": 33345,
@@ -33,6 +33,18 @@
         "capturedAt": "2026-12-14T14:53:03+00:00",
         "sha256": "d019ddbbf0c6582d0d3972a5f8306cebf30594c4b8c98cd60b090b9ef922dc8d",
         "caption": "The toolhead is over the bed during startup. The printer reports RUNNING at layer zero. First-layer adhesion is unverified."
+      },
+      {
+        "src": "assets/rde01-cabinet-sides-pva-20261214-a1/layer-40.jpg",
+        "capturedAt": "2026-12-14T15:40:27+00:00",
+        "sha256": "4c2ee497db551e1be628345afe7cd1e7dd330c54200b4f885ea599581f5369c0",
+        "caption": "Both black panels and pale support columns are visible. Loose strands are already visible at the right end of the nearer panel."
+      },
+      {
+        "src": "assets/rde01-cabinet-sides-pva-20261214-a1/paused-45.jpg",
+        "capturedAt": "2026-12-14T15:51:30+00:00",
+        "sha256": "97c4b0cde4a1600b30fd0fdf677a065706073c2072b5bf16bdad5448eb8eb55e",
+        "caption": "Layer 45 pause. A tangle of white filament sits at the right end of the nearer panel, with loose strands on the bed."
       }
     ],
     "partRevisions": [
@@ -65,7 +77,15 @@
       "sourceCommit": "a019bb97ad38dae77b689928a90675f3d092b438",
       "evidence": "Plate 1 passed exact upload readback. Printer accepted the matching job and reported RUNNING. Start time records the first preserved RUNNING observation."
     },
-    "notes": "First layer 0.25 mm, 9 mm brim, grid PVA, no prime tower. PLA 66.52 g and PVA 26.21 g rounded separately. Physical fit and cleanup unverified."
+    "notes": "First layer 0.25 mm, 9 mm brim, grid PVA, no prime tower. PLA 66.52 g and PVA 26.21 g rounded separately. Physical fit and cleanup unverified. Paused at layer 45 of 669. Loose white filament was visible by layer 40. Check the printer alert, both panels and the supports before any recovery. The cause and whether the panels are usable remain unconfirmed.",
+    "pauseEvidence": {
+      "printerState": "PAUSE",
+      "printError": 50364446,
+      "observedAt": "2026-12-14T15:46:46.784886+00:00",
+      "layer": 45,
+      "totalLayers": 669,
+      "percent": 9
+    }
   },
   {
     "id": "rde01-cabinet-numbered-black-20261212-a1",

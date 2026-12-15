@@ -14,10 +14,10 @@
     "layerHeightMm": 0.125,
     "layers": 669,
     "recordedAt": "2026-12-14T14:45:03.935006+00:00",
-    "updatedAt": "2026-12-15T07:14:35.078083+00:00",
+    "updatedAt": "2026-12-15T07:26:48.934245+00:00",
     "startedAt": "2026-12-14T14:47:27.583805+00:00",
-    "finishedAt": null,
-    "status": "paused",
+    "finishedAt": "2026-12-15T07:14:35.729128+00:00",
+    "status": "failed",
     "actualSeconds": null,
     "actualGrams": null,
     "estimatedSeconds": 33345,
@@ -83,7 +83,7 @@
       "sourceCommit": "a019bb97ad38dae77b689928a90675f3d092b438",
       "evidence": "Plate 1 passed exact upload readback. Printer accepted the matching job and reported RUNNING. Start time records the first preserved RUNNING observation."
     },
-    "notes": "First layer 0.25 mm, 9 mm brim, grid PVA, no prime tower. PLA 66.52 g and PVA 26.21 g rounded separately. Loose white filament was visible by layer 40. The printer paused at layer 45 with a motor overload (0300-801E). The log does not identify which filament was blocked. The same run resumed and paused again at layer 90 with a possible shift or collapse (0500-8099). The owner confirmed the physical print failed. Neither panel counts as printed. The printer still reports PAUSE. No end time or final usage is confirmed.",
+    "notes": "First layer 0.25 mm, 9 mm brim, grid PVA, no prime tower. PLA 66.52 g and PVA 26.21 g rounded separately. Loose white filament was visible by layer 40. The printer paused at layer 45 with a motor overload (0300-801E). The log does not identify which filament was blocked. The same run resumed and paused again at layer 90 with a possible shift or collapse (0500-8099). The owner confirmed the physical print failed. Neither panel counts as printed. End time records the first FAILED observation. The camera was unavailable at that point. Actual print time and consumption are unknown.",
     "pauseEvidence": {
       "printerState": "PAUSE",
       "printError": 83919001,
@@ -101,7 +101,13 @@
         "totalLayers": 669,
         "percent": 9
       }
-    ]
+    ],
+    "terminalEvidence": {
+      "printerState": "FAILED",
+      "observedAt": "2026-12-15T07:14:35.729128+00:00",
+      "lastObservedLayer": 90,
+      "lastObservedPercent": 17
+    }
   },
   {
     "id": "rde01-cabinet-numbered-black-20261212-a1",

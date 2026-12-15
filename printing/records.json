@@ -14,10 +14,10 @@
     "layerHeightMm": 0.125,
     "layers": 669,
     "recordedAt": "2026-12-15T07:29:35.746215+00:00",
-    "updatedAt": "2026-12-15T07:44:59.025543+00:00",
+    "updatedAt": "2026-12-15T09:18:43.539411+00:00",
     "startedAt": "2026-12-15T07:44:13.944876+00:00",
     "finishedAt": null,
-    "status": "printing",
+    "status": "paused",
     "actualSeconds": null,
     "actualGrams": null,
     "estimatedSeconds": 33345,
@@ -58,7 +58,33 @@
       "sourceCommit": "c40cc1acb04053d37321a54a726e7d03f0f91981",
       "evidence": "USB upload matched the reviewed file byte for byte. X2D accepted the exact job, plate and checksum. Start time records the first preserved RUNNING observation."
     },
-    "notes": "First layer 0.25 mm, 9 mm brim, grid PVA, no prime tower. PLA 66.52 g and PVA 26.21 g rounded separately. Physical fit and cleanup unverified. Retry after plate cleaning. The bed was at 55°C at acceptance. Camera unavailable at startup. Layer zero does not establish adhesion."
+    "notes": "First layer 0.25 mm, 9 mm brim, grid PVA, no prime tower. PLA 66.52 g and PVA 26.21 g rounded separately. Physical fit and cleanup unverified. Retry after plate cleaning. The bed was at 55°C at acceptance. Camera unavailable at startup. Layer zero does not establish adhesion. The X2D paused three times at layer 17 of 669 (4%) with extrusion motor overload 0300-801E. Two brief resumptions did not advance the layer. USB detection dropped after the first pause. The camera remained unavailable. The affected filament and physical condition are unconfirmed.",
+    "previousPauses": [
+      {
+        "printerState": "PAUSE",
+        "printError": 50364446,
+        "observedAt": "2026-12-15T08:16:09.412721+00:00",
+        "layer": 17,
+        "totalLayers": 669,
+        "percent": 4
+      },
+      {
+        "printerState": "PAUSE",
+        "printError": 50364446,
+        "observedAt": "2026-12-15T08:32:06.850350+00:00",
+        "layer": 17,
+        "totalLayers": 669,
+        "percent": 4
+      }
+    ],
+    "pauseEvidence": {
+      "printerState": "PAUSE",
+      "printError": 50364446,
+      "observedAt": "2026-12-15T08:38:11.654463+00:00",
+      "layer": 17,
+      "totalLayers": 669,
+      "percent": 4
+    }
   },
   {
     "id": "rde01-cabinet-sides-pva-20261214-a1",

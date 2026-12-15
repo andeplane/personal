@@ -14,10 +14,10 @@
     "layerHeightMm": 0.125,
     "layers": 669,
     "recordedAt": "2026-12-15T07:29:35.746215+00:00",
-    "updatedAt": "2026-12-15T07:29:35.746215+00:00",
-    "startedAt": null,
+    "updatedAt": "2026-12-15T07:44:59.025543+00:00",
+    "startedAt": "2026-12-15T07:44:13.944876+00:00",
     "finishedAt": null,
-    "status": "planned",
+    "status": "printing",
     "actualSeconds": null,
     "actualGrams": null,
     "estimatedSeconds": 33345,
@@ -56,9 +56,9 @@
       "gcodeSha256": "49a0bb61c065777135e0c5c1cbdd77fb047ba4543c13883d866cc1e7d44cf36f",
       "editableSha256": "9a9fb0d0f51024403987cc5383b9cc8847bf1fe8fbccb549722acb3730df6275",
       "sourceCommit": "c40cc1acb04053d37321a54a726e7d03f0f91981",
-      "evidence": "Staged and audited. Physical start pending."
+      "evidence": "USB upload matched the reviewed file byte for byte. X2D accepted the exact job, plate and checksum. Start time records the first preserved RUNNING observation."
     },
-    "notes": "First layer 0.25 mm, 9 mm brim, grid PVA, no prime tower. PLA 66.52 g and PVA 26.21 g rounded separately. Physical fit and cleanup unverified."
+    "notes": "First layer 0.25 mm, 9 mm brim, grid PVA, no prime tower. PLA 66.52 g and PVA 26.21 g rounded separately. Physical fit and cleanup unverified. Retry after plate cleaning. The bed was at 55°C at acceptance. Camera unavailable at startup. Layer zero does not establish adhesion."
   },
   {
     "id": "rde01-cabinet-sides-pva-20261214-a1",

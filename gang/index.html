@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f4f6f5">
+  <meta name="description" content="Fem innredningsforslag for entré og gang, fra våte vinterstøvler til sommerens hverdagssko.">
+  <title>Gangplanlegger · Personlig</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230e5f61'/%3E%3Cpath d='M8 25V7h16v18M14 25V12h10' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="site-bar">
+    <div class="page bar-content">
+      <a class="back" href="../">← Personlig</a>
+      <a class="jump" href="#sammenlign">Sammenlign forslag <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+  <main class="page">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title">Gangplanlegger</h1>
+        <p>Fem måter å få plass til våte sko, vinterjakker og en sekk som barnet kan henge opp selv.</p>
+      </div>
+      <div class="segments season" role="group" aria-label="Sesong">
+        <button type="button" data-season="winter" aria-pressed="true">Vinter</button>
+        <button type="button" data-season="summer" aria-pressed="false">Sommer</button>
+      </div>
+    </section>
+
+    <nav class="layouts" aria-label="Innredningsforslag" id="layouts"></nav>
+    <noscript><p>Slå på JavaScript for å bla mellom de fem forslagene.</p></noscript>
+
+    <section class="workspace" aria-label="Valgt innredning">
+      <div class="drawing">
+        <div class="drawing-header">
+          <div>
+            <p class="room-title">Entré og gang</p>
+            <span class="drawing-note">Tilpasset mål fra entréen</span>
+          </div>
+          <div class="segments" role="group" aria-label="Tegnevisning">
+            <button type="button" data-view="interior" aria-pressed="true">Interiør</button>
+            <button type="button" data-view="room" aria-pressed="false">3D-skisse</button>
+            <button type="button" data-view="plan" aria-pressed="false">Plantegning</button>
+          </div>
+        </div>
+        <div class="stage" id="stage" data-display="interior">
+          <img id="concept" src="./images/bytte.webp" width="1320" height="880" alt="Salviegrønt skap og lys kommode på hver sin side av entréen, med åpen skobenk i nisjen." fetchpriority="high">
+          <canvas id="room" aria-hidden="true"></canvas>
+          <div id="pins" class="pins" role="group" aria-label="Møbler i tegningen"></div>
+        </div>
+        <div class="drawing-footer">
+          <span id="drawing-caption">AI-generert interiørillustrasjon</span>
+          <a href="#maal">Mål å kontrollere ↓</a>
+        </div>
+      </div>
+
+      <div class="details">
+        <div class="proposal" id="proposal">
+          <h2 id="proposal-title"></h2>
+          <p id="proposal-description"></p>
+          <div class="finishes">
+            <span id="swatches" aria-hidden="true"></span>
+            <strong id="palette"></strong>
+            <p id="finish"></p>
+          </div>
+        </div>
+        <div class="routine">
+          <h3 id="routine-title">En vinterdag</h3>
+          <div id="routine"></div>
+        </div>
+        <p class="clearance" id="clearance"></p>
+        <p class="tradeoff" id="tradeoff"></p>
+      </div>
+    </section>
+
+    <section class="products" aria-labelledby="products-title">
+      <div class="section-head">
+        <h2 id="products-title">Møbler og plassering</h2>
+        <p>Bredde × dybde × høyde</p>
+      </div>
+      <ul id="products"></ul>
+    </section>
+
+    <section id="sammenlign" class="compare" aria-labelledby="compare-title">
+      <div class="section-head">
+        <h2 id="compare-title">Sammenlign forslagene</h2>
+      </div>
+      <div id="comparison"></div>
+    </section>
+
+    <section id="maal" class="measure" aria-labelledby="measure-title">
+      <h2 id="measure-title">Mål å kontrollere hjemme</h2>
+      <p>Skissen bruker ca. 215 cm gangbredde og 141 cm langs speilskapveggen. Bildene viser 139–143 cm langs den veggen, ca. 216 cm fri høyde under åpningen og 96 cm over trappa. Selve trappa ligger utenfor utsnittet.</p>
+      <ul>
+        <li>Mål fri vegglengde der kommoden står og på motsatt side. Ta med lister, brytere og stikkontakter, og mål takhøyden der det høye skapet faktisk skal stå.</li>
+        <li>Mål kommoden med håndtak og skuffene helt ute. Prøv også skapdørene og begge dørene i entréen.</li>
+        <li>Sjekk at barnet når knagg og kurv, og at en våt dress kan henge fritt over noe som tåler drypp.</li>
+        <li>Sjekk hva som står bak speilskapet før dere river, og hvor nye skap og reolen kan festes.</li>
+      </ul>
+    </section>
+    <section class="references" aria-labelledby="references-title">
+      <h2 id="references-title">Bilder og inspirasjon</h2>
+      <ul>
+        <li><a href="https://www.ikea.com/no/no/rooms/hallway/gallery/">IKEA · galleri med entréer</a></li>
+        <li><a href="https://jysk.no/inngangsparti/entremobler/garderobestativer-og-entreskap/entremobel-trappedal-beige">JYSK · bilder av det åpne TRAPPEDAL-entrémøbelet</a></li>
+        <li><a href="https://kalokokkenet.dk/garderobe-tr/">Kalø Køkkenet · innredning i lys eik</a></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

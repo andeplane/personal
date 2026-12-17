@@ -51,9 +51,9 @@ function projection(width, height, spatial, W, L, items) {
 export function drawRoom(canvas, layout, {spatial, selected, season}) {
   const {wallWidth: W, tile: T, run, hookWall, returnWidth, wallSpan, items} = layout;
   const L = T + run;
-  const Wdoor = W - hookWall;
-  const entryEnd = T - returnWidth;
-  const entryStart = Math.max(6, entryEnd - 104);
+  const Wdoor = layout.architecture.guest.end;
+  const entryEnd = layout.architecture.entry.end;
+  const entryStart = layout.architecture.entry.start;
   const winter = season === 'winter';
   const width = canvas.clientWidth, height = canvas.clientHeight;
   if (!width || !height) return [];
@@ -72,6 +72,7 @@ export function drawRoom(canvas, layout, {spatial, selected, season}) {
     [-6,-6,6,L+6], [0,-6,Wdoor-76,6], [Wdoor,-6,hookWall+6,6],
     [W,0,6,entryStart], [W,entryEnd,6,L-entryEnd],
   ];
+  if (layout.lip) walls.push([W-layout.lip,T,layout.lip,10]);
   if (!layout.openWall) walls.push([0,T,wallSpan,10]);
   function path(pts, fill, stroke, lineWidth = .75) {
     ctx.beginPath();
@@ -227,7 +228,7 @@ export function drawRoom(canvas, layout, {spatial, selected, season}) {
     }
     face(rect(W-1,entryStart,7,entryEnd-entryStart,1),'#c9aa79',lead);
     line([[W+3,entryStart+2,2],[W+3,entryEnd-2,2]],chalk,1.6);
-    const gap = [[W+2,entryEnd,11],[W+2,T,11]];
+    const gap = [[W+2,T-returnWidth,11],[W+2,T,11]];
     line(gap,'#bd5d31',3.5);
     for (const p of gap) disc(point(p),2.4,'#a74721',paper,.7);
   }

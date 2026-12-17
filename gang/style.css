@@ -198,3 +198,29 @@ dialog::backdrop{background:#101812dc}
 #woodupp h3{margin-bottom:8px}
 #woodupp a{display:inline-flex;min-height:44px;align-items:center;margin:0 15px 0 0;font-size:14px;text-underline-offset:4px;text-decoration:underline;font-weight:550}
 @media(max-width:370px){#stats strong{font-size:21px}#stats div+div{padding-left:6px}}
+#world{touch-action:none;cursor:grab;outline-offset:-4px;background:radial-gradient(ellipse at 50% 36%,#faf9f5,#e7e2d9)}
+#world:active{cursor:grabbing}
+#notice{position:absolute;inset:0;display:grid;place-items:center;padding:36px;text-align:center;background:var(--soft)}
+#tools,#options,#angles,#download{display:flex;align-items:center;gap:5px}
+#tools{flex-wrap:wrap;justify-content:space-between;margin-bottom:17px;gap:5px}
+#tools button{font-size:14px;font-weight:550;line-height:1.2}
+#angles{background:var(--soft);border-radius:28px;padding:3px}
+#angles button{border-radius:22px;padding:0 14px}
+#angles button[aria-pressed=true]{background:var(--forest);color:white}
+#options{flex-wrap:wrap;column-gap:18px}
+#options button{text-decoration:underline;text-underline-offset:4px}
+#download:disabled{opacity:.6}
+#download svg{width:17px}
+@media(max-width:600px){
+  #tools{margin-bottom:12px;justify-content:center}
+  #angles,#options{width:100%;justify-content:space-between;gap:2px}
+  #angles button{flex:1 1 25%;padding:0 3px}
+  #angles{gap:1px}
+  #angles button{font-size:13px}
+  #options button{font-size:13px;max-width:32%}
+  #download{justify-content:center}
+}
+@media(max-width:380px){
+  #options button{max-width:31%}
+  #download svg{display:none}
+}

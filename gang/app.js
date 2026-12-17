@@ -1,6 +1,6 @@
-import { pack } from './products.js?v=20261217-4';
-import { designs, defaults, fields, makeLayout } from './layouts.js?v=20261217-4';
-import { drawRoom } from './drawing.js?v=20261217-4';
+import { pack } from './products.js?v=20261217-5';
+import { designs, defaults, fields, makeLayout } from './layouts.js?v=20261217-5';
+import { drawRoom } from './drawing.js?v=20261217-5';
 
 const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search);
@@ -14,15 +14,30 @@ function refreshChest(){
 }
 let design = designs.find(d => d.id === query.get('forslag')) || designs[0];
 let season = query.get('sesong') === 'sommer' ? 'summer' : 'winter';
-let view = ({ rom:'room', plan:'plan' })[query.get('visning')] || 'interior';
+let view = ({ interior:'interior', plan:'plan' })[query.get('visning')] || 'room';
 let selected = null;
 let layout;
 let pins = [];
+let camera = ['stairs','door','bench'].includes(query.get('kamera'))?query.get('kamera'):'overview';
+let empty=query.get('innredning')==='skjult';
+let scene, pending, failed=false;
+const world=$('world');
+function setNotice(message) {
+  $('notice').hidden=!message;
+  $('notice').textContent=message;
+}
+function failRoom(){
+  failed=true;
+  $('download').disabled=true;
+  setNotice('3D kunne ikke starte. Se plantegningen eller interiørbildet, og prøv en nettleser med WebGL 2.');
+}
+world.addEventListener('webglcontextlost',e=>{e.preventDefault();failRoom();});
+world.addEventListener('webglcontextrestored',()=>{failed=false;setNotice('');draw();});
 const sketch = $('sketch');
 const photo = $('concept');
 const modal = $('full');
 const winter = () => season === 'winter';
-const picture = d => './images/' + d.id + (winter() ? '' : '-sommer') + '.webp';
+const picture = d => './images/' + d.id + (winter() ? '' : '-sommer') + '.webp?v=5';
 const plans = d => makeLayout(d, dims, $('dresser').checked, $('openWall').checked);
 const button = (tag, val, html) => '<button data-' + tag + '="' + val + '">' + html + '</button>';
 const external = ([label, url]) => '<a target="_blank" rel="noopener noreferrer" href="' + url + '">' + label + ' ↗</a>';
@@ -43,27 +58,57 @@ function sync() {
   }
   if (dims.narrow) q.set('spiler','60');
   if (!$('dresser').checked) q.set('kommode','nei');
-  if ($('openWall').checked) q.set('vegg','aapen');
+  if (!$('openWall').checked) q.set('vegg','behold');
+  if (camera!=='overview') q.set('kamera',camera);
+  if (empty) q.set('innredning','skjult');
   history.replaceState(null,'','?'+q+location.hash);
 }
 function draw() {
-  pins = view==='interior' ? [] : drawRoom(sketch, layout, {spatial:view==='room',selected,season});
+  pins=view==='plan'?drawRoom(sketch,layout,{spatial:false,selected,season}):[];
+  if(view!=='room'||failed)return;
+  if(!pending) {
+    pending=import('./viewer.js?v=5').then(({viewer})=>{
+      scene=viewer(world,id=>{
+        if(id)selectItem(id);
+        else {selected=null;showView('room');}
+      });
+      setNotice('');
+      draw();
+    }).catch(failRoom);
+    return;
+  }
+  if(scene){
+    scene.load(layout,design,winter(),empty,selected,camera);
+    $('download').disabled=false;
+  }
 }
 function showView(next) {
   view=next;
   const interior = view==='interior';
   $('stage').dataset.display=view;
   for (const id of ['previous','next','zoom','concept']) $(id).hidden=!interior;
-  sketch.hidden=interior;
+  sketch.hidden=view!=='plan';
+  world.hidden=view!=='room';
+  $('tools').hidden=world.hidden;
+  $('notice').hidden=world.hidden||!$('notice').textContent;
+  pressed('camera',camera);
+  $('empty').setAttribute('aria-pressed',String(empty));
+  $('empty').textContent=empty?'Vis nye møbler':'Skjul nye møbler';
+  $('wall').setAttribute('aria-pressed',String(!layout.openWall));
+  $('wall').textContent=layout.openWall?'Vis tverrvegg':'Skjul tverrvegg';
   pressed('view',view);
   const piece=layout.items.find(i=>i.id===selected);
-  $('caption').textContent=interior ? 'KI-illustrasjon av stemning og farger. Se skissen for mål, sikringsskap og fliskant.'
-    : 'Skisse i cm · '+(piece?'Velg et annet nummer for å se flere møbelmål.':'Velg et nummer for å se målene. Tallene viser til møbellisten.');
-  if(interior && design.divider && dims.narrow) $('caption').textContent+=' Den smalere varianten vises i skissene.';
-  if(interior && !$('dresser').checked) $('caption').textContent+=' Kommoden er bare fjernet i skissene.';
+  const changed=fields.some(([k])=>chestFields.includes(k)?layout.custom:dims[k]!==defaults[k])||
+    !layout.openWall||!$('dresser').checked||(design.divider&&dims.narrow)||empty;
+  $('caption').textContent=interior
+    ? 'Gjengitt i Blender fra 3D-modellen med standardmål og uten venstre tverrvegg.'+(changed?' Se dine endringer i 3D eller på plantegningen.':'')
+    : view==='plan'?'Mål i cm. Velg et nummer for å se møbelet og målene.'
+    : (camera==='overview'?'Dra for å rotere. Tak og nærmeste yttervegger er skjult i oversikten.':'Dra for å se deg rundt.')+
+       ' Zoom med to fingre eller hjulet. Velg et møbel for å se målene. '+(layout.openWall?'Venstre tverrvegg er fjernet.':'Venstre tverrvegg er med.')+
+       ' Rommålene er delvis anslått.';
   $('selection').hidden=interior || !piece;
   $('selection').innerHTML=interior || !piece ? '' : '<b>'+piece.num+'</b><span><strong>'+piece.label+'</strong> · '+size(piece)+'</span><a href="#product-'+piece.id+'">Detaljer ↓</a>';
-  if(interior && $('openWall').checked) $('caption').textContent+=' Endring av tverrveggen vises i skissene.';
+
   document.querySelectorAll('#goods details').forEach(el=>el.classList.toggle('active',el.dataset.product===selected));
   draw();
   sync();
@@ -71,11 +116,11 @@ function showView(next) {
 function selectItem(id,fromBelow=false) {
   const piece=layout.items.find(i=>i.id===id);
   if(!piece)return;
-  selected=id;
+  selected=id;empty=false;
   const details=$('product-'+id);
   details.open=true;
-  showView(view==='interior'?'plan':view);
-  if(fromBelow || innerWidth<950) $('forslag').scrollIntoView({block:'start'});
+  showView(view==='interior'?'room':view);
+  if(fromBelow) $('forslag').scrollIntoView({block:'start'});
 }
 function routine() {
   const storage = $('dresser').checked?'kommoden':'en kurv i skapet';
@@ -124,7 +169,7 @@ function showProducts() {
   if(['bytte','vinter','eik','enkelt'].includes(design.id))notes.push('FORSAND leveres hvit. Fargede fronter og eikefinish i illustrasjonen er egne tilvalg.');
   $('woodupp').hidden=!design.divider;
   if(design.divider){
-    $('calculation').textContent+=' Ved fliskanten blir det '+layout.wallWidth+' − '+number(layout.opposite)+' ('+(layout.openWall?'skap':'tverrvegg')+') − '+number(layout.screenWidth)+' (spiler) = '+number(layout.opening)+' cm fri åpning.';
+    $('calculation').textContent+=' Ved fliskanten blir det '+layout.wallWidth+' − '+number(layout.opposite)+' ('+(layout.openWall?'skap':'tverrvegg')+') − '+number(layout.screenWidth)+' (spiler)'+(layout.lip?' − '+layout.lip+' (karm)':'')+' = '+number(layout.opening)+' cm fri åpning.';
     notes.push('Foreslått skille er '+number(layout.screenWidth)+' × 8 × 216 cm. Spilene er råmateriale. Nøkkelhyller, kapp og innfesting må tilpasses.');
   }
   if(design.bridge)notes.push('Overskapene tar 70 cm til sammen. EKET-skinnen er 29,5 cm bred og passer 35 cm stamme.');
@@ -158,7 +203,7 @@ function render() {
     external(['Knagger i flere høyder','https://www.pinterest.com/pin/36451078227752707/'])+
     external(['Flere små inngangspartier','https://guide.pinterest.com/home-decor/back-door-coat-hook-ideas/']);
   const goods=showProducts();
-  $('goods').innerHTML=layout.items.map(i=>'<details data-product="'+i.id+'" id="product-'+i.id+'" '+(selected===i.id?'open':'')+'><summary><b>'+i.num+'</b><span>'+i.label+'<small>'+size(i)+'</small></span></summary><p>'+i.note+'</p><div>'+goods.filter(g=>g.id===i.id).map(g=>external([g.name,g.url])).join('')+button('locate',i.id,'Vis i skissen ↑')+'</div></details>').join('');
+  $('goods').innerHTML=layout.items.map(i=>'<details data-product="'+i.id+'" id="product-'+i.id+'" '+(selected===i.id?'open':'')+'><summary><b>'+i.num+'</b><span>'+i.label+'<small>'+size(i)+'</small></span></summary><p>'+i.note+'</p><div>'+goods.filter(g=>g.id===i.id).map(g=>external([g.name,g.url])).join('')+button('locate',i.id,'Vis i modellen ↑')+'</div></details>').join('');
   pressed('season',season); pressed('layout',design.id);
   routine(); measurements(); showView(view);
 }
@@ -167,12 +212,20 @@ function choose(d) {
 }
 $('sets').innerHTML=designs.map(d=>button('set',d.id,d.short)).join('');
 $('layouts').innerHTML=designs.map(d=>button('layout',d.id,'<img id="layout-'+d.id+'" alt=""><span>'+d.short+'</span>')).join('');
-$('openWall').checked=query.get('vegg')==='aapen';
-$('openWall').onchange=()=>{view='plan';selected='wardrobe';render();};
+$('openWall').checked=query.get('vegg')!=='behold';
+$('openWall').onchange=()=>{if(view!=='room')view='plan';selected=null;render();};
+$('wall').onclick=()=>{$('openWall').checked=!$('openWall').checked;$('openWall').onchange();};
+$('empty').onclick=()=>{empty=!empty;selected=null;showView('room');};
+$('download').onclick=async()=>{
+  $('download').disabled=true;
+  try {await scene.save();}
+  catch {setNotice('Kunne ikke lagre GLB. Last siden på nytt og prøv igjen.');}
+  finally {$('download').disabled=false;}
+};
 $('dresser').checked=query.get('kommode')!=='nei';
 $('measures').innerHTML=fields.map(([id,label,val,min,max,note])=>{
   const n=Number(query.get(id));
-  if(Number.isInteger(n) && n>=min && n<=max) {
+  if(query.has(id) && Number.isInteger(n) && n>=min && n<=max) {
     dims[id]=n;
     if (chestFields.includes(id)) dims.custom=true;
   }
@@ -185,14 +238,14 @@ $('measures').oninput=e=>{
   if(!el.validity.valid){ $('fit').textContent='Skriv et helt tall mellom '+el.min+' og '+el.max+' cm. Skissen bruker fortsatt forrige gyldige mål.'; $('fit').className='warning'; return; }
   dims[el.name]=el.valueAsNumber;
   if(chestFields.includes(el.name)) dims.custom=chestFields.some(key=>dims[key]!==design[key]);
-  view='plan'; render();
+  if(view!=='room')view='plan'; render();
 };
-$('dresser').onchange=()=>{view='plan';selected=$('dresser').checked?'dresser':'heater';render();};
+$('dresser').onchange=()=>{if(view!=='room')view='plan';empty=false;selected=$('dresser').checked?'dresser':'heater';render();};
 $('reset').onclick=()=>{
   Object.assign(dims,defaults,{custom:false,narrow:false});
   for(const el of $('measures').elements) el.value=defaults[el.name];
   refreshChest();
-  $('dresser').checked=true; $('openWall').checked=false; view='plan'; selected=null;render();
+  $('dresser').checked=true; $('openWall').checked=true; empty=false;camera='overview';view='plan'; selected=null;render();
 };
 $('preview').onclick=()=>{
   if(!$('measures').reportValidity())return;
@@ -205,8 +258,13 @@ document.addEventListener('click',e=>{
   const d=b.dataset;
   if(d.width){
     dims.narrow=d.width==='60';
-    view='plan'; selected='divider'; render();
+    if(view!=='room')view='plan';empty=false;selected='divider'; render();
     if(innerWidth<950)$('forslag').scrollIntoView({block:'start'});
+  }
+  if(d.camera){
+    camera=d.camera;
+    scene?.setView(camera);
+    showView('room');
   }
   if(d.set){
     choose(designs.find(i=>i.id===d.set));
@@ -221,7 +279,7 @@ document.addEventListener('click',e=>{
       $('forslag').scrollIntoView();
     }
   }
-  if(d.furniture || d.locate)selectItem(d.furniture||d.locate,!!d.locate);
+  if(d.furniture || d.locate)selectItem(d.furniture||d.locate,true);
 });
 $('next').onclick=()=>choose(designs[(designs.indexOf(design)+1)%designs.length]);
 $('previous').onclick=()=>choose(designs[(designs.indexOf(design)+designs.length-1)%designs.length]);
@@ -238,6 +296,6 @@ $('zoom').onclick=()=>{
   enlarged.src=photo.src; enlarged.alt=photo.alt; modal.showModal();
 };
 modal.onclick=e=>{ if(e.target.tagName!=='IMG')modal.close(); };
-photo.onerror=()=>{showView('plan'); $('caption').textContent='Bildet kunne ikke lastes. Her er plantegningen.';};
+photo.onerror=()=>{if(view!=='interior')return;showView('plan'); $('caption').textContent='Bildet kunne ikke lastes. Her er plantegningen.';};
 new ResizeObserver(draw).observe($('stage'));
 render();

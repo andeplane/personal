@@ -8,8 +8,8 @@
   <meta name="description" content="Sammenlign fem forslag til en liten gang. Test egen veggbredde, garderobe og plass til våte støvler gjennom året.">
   <title>Gangplanen · Personlig</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23193e33'/%3E%3Cpath d='M8 25V7h16v18M14 25V12h10' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./style.css?v=20261217-4">
-  <script type="module" src="./app.js?v=20261217-4"></script>
+  <link rel="stylesheet" href="./style.css?v=20261217-5">
+  <script type="module" src="./app.js?v=20261217-5"></script>
 </head>
 <body>
   <header><div class="wrap row">
@@ -27,19 +27,34 @@
     <noscript>Slå på JavaScript for å bla i forslagene.</noscript>
     <div class="workspace" id="forslag">
       <section class="gallery" aria-label="Illustrasjoner og romskisser">
-        <div id="stage" data-display="interior">
-          <img id="concept" alt="" fetchpriority="high">
+        <div id="stage" data-display="room">
+          <canvas id="world" tabindex="0" aria-label="Gang i 3D. Dra for å snu, bruk hjul eller to fingre for å zoome. Piltaster, pluss, minus og Home kan også brukes."></canvas>
+          <div id="notice" role="status">Laster 3D-modellen …</div>
+          <img hidden id="concept" alt="" fetchpriority="high">
           <canvas id="sketch" hidden aria-label="Skisse av møblene med numre som svarer til møbellisten under"></canvas>
           <button id="zoom" aria-label="Forstørr bildet"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg></button>
           <button id="previous" aria-label="Forrige forslag">‹</button><button id="next" aria-label="Neste forslag">›</button>
         </div>
         <div class="row toolbar">
           <div role="group" aria-label="Visning" id="views">
-            <button data-view="interior" aria-pressed="true">Interiør</button>
+            <button data-view="room" aria-pressed="true">3D-modell</button>
             <button data-view="plan">Plantegning</button>
-            <button data-view="room">3D-skisse</button>
+            <button data-view="interior">Interiørbilde</button>
           </div>
           <span id="count"></span>
+        </div>
+        <div id="tools">
+          <div id="angles" role="group" aria-label="Kameravinkel">
+            <button data-camera="overview">Oversikt</button>
+            <button data-camera="stairs">Fra trappa</button>
+            <button data-camera="door">Fra døra</button>
+            <button data-camera="bench">Fra benken</button>
+          </div>
+          <div id="options">
+            <button id="empty" aria-pressed="false">Skjul nye møbler</button>
+            <button id="wall" aria-pressed="false">Vis tverrvegg</button>
+            <button id="download" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Last ned GLB</button>
+          </div>
         </div>
         <div id="layouts" role="group" aria-label="Fem innredningsforslag"></div>
         <div id="selection" hidden></div>
@@ -68,7 +83,7 @@
         <p class="eyebrow">Produkter til forslaget</p>
         <h2 id="list-title"></h2>
         <div id="sets" role="group" aria-label="Velg produktliste"></div>
-        <p class="muted">Oppgitte produktmål per enhet, i rekkefølgen bredde × dybde × høyde. Målene i skissen gjelder hele møbelgruppen. Farger og innbygging på interiørbildene er til inspirasjon.</p>
+        <p class="muted">Oppgitte produktmål per enhet, i rekkefølgen bredde × dybde × høyde. Målene i skissen gjelder hele møbelgruppen. Fargene er forslag til overflatebehandling. Modellene viser de oppgitte yttermålene med forenklede detaljer.</p>
         <p id="calculation"></p>
         <div id="woodupp" hidden>
           <h3>WoodUpp som forbilde</h3>
@@ -89,12 +104,12 @@
       <div>
         <p class="eyebrow">Rommet sett fra trappa</p>
         <h2>Prøv egne mål</h2>
-        <p>Flisene går helt til veggen, med et lite hakk ved overgangen til tre. Benken overtar plassen til speilskapet. I utgangspunktet står den korte tverrveggen igjen.</p>
-        <p>Ved ytterdøra står ca. 10 cm vegg fri til bryteren. Det hvite skapet til høyre skjuler sikringsskapet. Sjekk at dørene kan åpnes helt før dere setter noe ved siden av.</p>
+        <p>Flisene går helt til veggen, med et lite hakk ved overgangen til tre. Benken overtar plassen til speilskapet. Alle forslag viser en mulig løsning der enden av speilskapet og den korte tverrveggen til venstre er tatt bort. Overliggeren er beholdt ved 216 cm.</p>
+        <p>De ca. 10 cm ved bryteren går langs ytterveggen. I forslagene har vi antatt at karmen på høyre side ikke stikker inn i åpningen. Mål et eventuelt utstikk separat. Det hvite skapet til høyre skjuler sikringsskapet. Sjekk at dørene kan åpnes helt før dere setter noe ved siden av.</p>
         <label class="test"><input type="checkbox" id="dresser" checked>Prøv kommode til høyre</label>
         <p class="muted">Her viser husmodellen en panelovn ved småbordet. Slå av kommoden for å holde plassen fri i tegningen. Mål ovnens plassering først.</p>
         <label class="test"><input type="checkbox" id="openWall">Prøv uten tverrvegg til venstre</label>
-        <p class="muted">I skissen flytter vi garderoben 10 cm nærmere benken. Veggtykkelsen er anslått. Avklar hva veggen inneholder og om den kan fjernes før dere planlegger riving.</p>
+        <p class="muted">Uten tverrvegg står garderoben 10 cm nærmere benken. Veggtykkelsen er anslått. Avklar hva veggen inneholder og om den kan fjernes før dere planlegger riving.</p>
         <p id="fit" role="status"></p>
         <button class="primary" id="preview">Se målene på planen ↑</button>
       </div>

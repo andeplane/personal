@@ -1,4 +1,4 @@
-import { products, fittings } from './products.js?v=20261217-4';
+import { products, fittings } from './products.js?v=20261217-5';
 const pin = id => 'https://www.pinterest.com/pin/' + id + '/';
 export const fields = [
   ['wallWidth','Bredde fra vegg til vegg',215,185,275,'Foto 215 · plantegning 217'],
@@ -6,6 +6,7 @@ export const fields = [
   ['run','Fra fliskant mot trappa',230,160,300,'Anslått brukbar lengde inklusive tverrveggen'],
   ['wallSpan','Tverrvegg til venstre',65,20,95,'Anslag fra veggen til kanten av åpningen'],
   ['returnWidth','Karm til fliskant ved bryteren',10,2,30,'Ca. 10 ifølge beskrivelsen'],
+  ['lip','Utstikk fra høyre karm',0,0,20,'Anslag 0 i forslagene · 10 i husmodellen'],
   ['hookWall','Fra gjestedør til høyre hjørne',65,40,85,'Anslag inkl. plass til lister'],
   ['panelDepth','Dybde på det hvite skapet',35,20,65,'Anslag fra modellen'],
   ['panelLength','Bredde på det hvite skapet',80,50,115,'Anslag fra modellen'],
@@ -69,6 +70,13 @@ export const designs = [
 ].map(d=>({...d,...fittings(d.id)}));
 export function makeLayout(design, dimensions, showDresser, openWall=false) {
   const {wallWidth:W,tile:T,run,hookWall,panelDepth,panelLength} = dimensions;
+  const lip=dimensions.lip??0;
+  const entryEnd=T-dimensions.returnWidth;
+  const architecture={
+    ceiling:238, header:216, lip,
+    guest:{start:W-hookWall-76, end:W-hookWall},
+    entry:{start:Math.max(5,entryEnd-114),end:entryEnd-5},
+  };
   const {width,depth,height,seat,bench,seatHeight,extra,bridge,divider,colors} = design;
   const {dresserWidth,dresserDepth,dresserHeight} = dimensions.custom ? dimensions : design;
   const custom = ['dresserWidth','dresserDepth','dresserHeight'].some(k=>dimensions.custom && dimensions[k]!==design[k]);
@@ -90,16 +98,16 @@ export function makeLayout(design, dimensions, showDresser, openWall=false) {
     (hookSKU==='rail'?'To 57 cm lange knaggrekker.':'Her er det lite plass til hele knaggrekker. Prøv fire enkeltknagger i to par.')+
     ' Test ca. 105 og 170 cm over gulvet. Tilpass nederste rad til barnets rekkevidde og dressens lengde. Sjekk listene og dørslaget.',hookSKU);
   const [tw,td,th]=products.tray.dimensions;
-  put('tray','Skobrett',4,W-hookWall+4,7,tw,td,th,'#575956','På flisene under knaggene. Kontroller med døra åpen og støvlene på brettet. Hold våte sko unna skohyller og treverk.','tray');
+  put('tray','Skobrett',4,Math.min(W-hookWall+4,W-tw-2),7,tw,td,th,'#575956','På flisene under knaggene. Kontroller med døra åpen og støvlene på brettet. Hold våte sko unna skohyller og treverk.','tray');
   put('panel','Hvitt skap',5,W-panelDepth,T+13,panelDepth,panelLength,212,'#e8e6dc','Det eksisterende skapet med sikringsskapet blir stående. Åpne dørene helt og mål fri tilgang før dere plasserer kommode eller spiler.');
   if(showDresser) put('dresser','Lav kommode',6,W-dresserDepth,T+panelLength+21,dresserDepth,dresserWidth,dresserHeight,design.id==='vinter'?color:colors[2],
     'Der småbordet står på høyre side. Kontroller panelovn, knottutstikk og skuffer. '+(custom?'Du har satt egne mål, og standardkommoden er tatt ut av produktlisten.':design.chest==='rast'?'RAST har 15,2 cm skuffeuttrekk i tillegg til de 35 cm, før knotter.':'Prøv en full skuff trukket ut mot skapdørene.'),custom?null:design.chest);
   else put('heater','Panelovn',6,W-5,T+124,5,82,45,'#cac2b2','Mulig plassering fra husmodellen. Mål plasseringen og sjekk ovnens krav til avstand. I denne visningen er kommoden tatt ut.');
   const screenWidth=dimensions.narrow ? 60 : 71.6;
   const opposite=openWall ? depth : dimensions.wallSpan;
-  const opening=+(W-opposite-(divider?screenWidth:0)).toFixed(1);
+  const opening=+(W-opposite-lip-(divider?screenWidth:0)).toFixed(1);
   if (divider) {
-    put('divider','Spileskille',7,W-screenWidth,T+2,screenWidth,8,216,'#bd8959',
+    put('divider','Spileskille',7,W-lip-screenWidth,T+2,screenWidth,8,216,'#bd8959',
       'Måltilpasset skille på tvers av gangen, ved fliskanten. To korte nøkkelhyller inngår i dybden på 8 cm. Hold feltet ved bryteren fritt. WoodUpp Embrace krever minst 236 cm. Her er høyden ved åpningen målt til 216 cm.','slats');
     items.at(-1).slats=design.slats;
   }
@@ -111,6 +119,8 @@ export function makeLayout(design, dimensions, showDresser, openWall=false) {
   const gap=+(W-depth-Math.max(panelDepth,showDresser?dresserDepth:0)).toFixed(1);
   const free=run-inset-width;
   const issues=[];
+  if (T-dimensions.returnWidth<119) issues.push('For lite plass til ytterdøra med anslått 109 cm karmmål. Kontroller lengden på flisveggen.');
+  if (hookWall<53) issues.push('Lite plass ved døra. Sekken er flyttet opp i 3D, og skobrettet kan gå foran gjestedøra.');
   if (opening<90) issues.push('Ved '+(divider?'spilene':'fliskanten')+' er det '+String(opening).replace('.',',')+' cm å gå på. Prøv bredden med teip på gulvet.');
   if (free<0) issues.push('Skaprekken går '+(-free)+' cm for langt mot trappa.');
   else if(free<5) issues.push('Sjekk klaring til lister ved garderoben.');
@@ -121,5 +131,5 @@ export function makeLayout(design, dimensions, showDresser, openWall=false) {
   if (W-hookWall-76 < Math.max(seat,extra?extraD:0)+5) issues.push('Sjekk om benken eller skapet kommer i konflikt med gjestedøra.');
   if (hookWall<tw+8) issues.push('For lite vegg til skobrettet med 4 cm på hver side. Prøv brettet ved benken og mål på nytt.');
   if (gap<90) issues.push('Prøv passasjen med pappmal. Det er under 90 cm mellom møblene.');
-  return {...dimensions,custom,openWall,items,hookSKU,gap,opening,opposite,screenWidth,free,spare,issues,pin:pin(design.pin[1])};
+  return {...dimensions,architecture,custom,openWall,items,hookSKU,gap,opening,opposite,screenWidth,free,spare,issues,pin:pin(design.pin[1])};
 }

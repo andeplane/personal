@@ -1,248 +1,112 @@
-const pax = {
-  name: 'PAX garderobe', store: 'IKEA',
-  url: 'https://www.ikea.com/no/no/p/pax-garderobeskapstamme-hvit-30458196/',
-  link: 'PAX-stamme', size: '100 × ca. 38 × 201 cm',
-  note: 'Stammen er 35,5 cm dyp. Ca. 38 cm er tegnet med front. IKEA oppgir minimum 202 cm takhøyde for stående montering. Velg en stang som henger jakkene vendt ut.',
-  shape: 'tall', width: 100, depth: 38, height: 201,
-};
-const platsa = {
-  name: 'PLATSA dobbelskap', store: 'IKEA',
-  url: 'https://www.ikea.com/no/no/p/platsa-stamme-hvit-50330951/',
-  link: 'PLATSA-stamme', size: '120 × ca. 57 × 180 cm',
-  note: 'To stammer à 60 × 55 × 180 cm. Beregn plass til front, eventuelle bein og hengsler i tillegg til stammen.',
-  shape: 'tall', width: 120, depth: 57, height: 180,
-};
-const nipasen = {
-  name: 'NIPÅSEN benk og knagger', store: 'IKEA',
-  url: 'https://www.ikea.com/no/no/p/nipasen-knaggrekker-og-benk-m-skohyller-svart-50586145/',
-  size: '79 × 35 × 190 cm',
-  note: 'Benk med skohyller. Plasser den nedre knaggrekka i en høyde barnet rekker.',
-  shape: 'rack', width: 79, depth: 35, height: 190,
-};
-const stall = {
-  name: 'STÄLL skoskap', store: 'IKEA',
-  url: 'https://www.ikea.com/no/no/p/staell-skoskap-med-4-rom-hvit-60530266/',
-  size: '96 × 17 × 90 cm',
-  note: 'Grunt skap til tørre sko. Sjekk om de største skoene deres passer i de vippbare rommene.',
-  shape: 'shoe', width: 96, depth: 17, height: 90,
-};
-const trones = {
-  name: 'TRONES skoskap', store: 'IKEA',
-  url: 'https://www.ikea.com/no/no/p/trones-skoskap-svart-80397313/',
-  size: '52 × 18 × 39 cm per skap',
-  note: 'To skap montert over hverandre. Bruk nederste til barnets tørre sko og øverste til småting.',
-  shape: 'shoe', width: 52, depth: 18, height: 78,
-};
-const terpet = {
-  name: 'TERPET skoskap', store: 'JYSK',
-  url: 'https://jysk.no/oppbevaring/skooppbevaring/skoskap-terpet-2-rom-hvit',
-  size: '73 × 26 × 110 cm',
-  note: 'To vippbare rom til tørre sko. JYSK oppgir plass til skostørrelse opptil 45.',
-  shape: 'shoe', width: 73, depth: 26, height: 110,
-};
-const trappedal = {
-  name: 'TRAPPEDAL entrémøbel', store: 'JYSK',
-  url: 'https://jysk.no/inngangsparti/entremobler/garderobestativer-og-entreskap/entremobel-trappedal-beige',
-  size: '90 × 40 × 178 cm',
-  note: 'Åpen oppbevaring med hyller. Suppler med en egen lav knagg for sekk og en for dress.',
-  shape: 'rack', width: 90, depth: 40, height: 178,
-};
-const tray = {
-  name: 'BAGGMUCK skobrett', store: 'IKEA',
-  url: 'https://www.ikea.com/no/no/p/baggmuck-skomatte-inne-ute-gra-60329711/',
-  size: '71 × 35 cm',
-  note: 'Ta av våte sko her. Løft ut brettet for å tømme smeltevann og grus.',
-  shape: 'tray', width: 71, depth: 35, height: 2,
-};
-const dresser = {
-  name: 'Kommoden dere har', store: 'Gjenbruk', size: '80 × 40 cm i skissen',
-  note: 'Kontrollmål kommoden med håndtak. Tegn også ut en åpen skuff når dere prøver plasseringen.',
-  shape: 'drawer', width: 80, depth: 40, height: 83,
-};
-const hooks = {
-  name: 'To lave knagger og speil', store: 'Veggmontert', size: 'Ca. 62 cm vegg i skissen',
-  note: 'Heng den ene knaggen til dress og den andre til sekken. Prøv høyden med barnet før montering.',
-  shape: 'hooks', width: 62, depth: 6, height: 170,
-};
-const screen = {
-  name: 'Åpen eikereol', store: 'Plassbygd', size: '64 × 25 × 130 cm i skissen',
-  note: 'Hyller for kurver under og åpen øverste del. Monter mot sidevegg, med knagger på entrésiden.',
-  shape: 'screen', width: 64, depth: 25, height: 130,
-};
-const dividerWardrobe = {
-  ...pax, name: 'PAX med rolige fronter',
-  note: 'En 100 cm stamme med to matte fronter og frontvendt heng. Minst 202 cm takhøyde for stående montering ifølge IKEA.',
-};
+const ikea = slug => 'https://www.ikea.com/no/no/p/' + slug + '/';
+const pin = id => 'https://www.pinterest.com/pin/' + id + '/';
+const pax = sku => ikea('pax-garderobeskapstamme-hvit-' + sku);
+const slats = 'https://woodupp.no/products/embrace-room-divider-basic-module-2-bm2-236-252-cm';
+export const fields = [
+  ['wallWidth','Bredde fra vegg til vegg',215,185,275,'Foto 215 · plantegning 217'],
+  ['tile','Lengde på venstre flisvegg',141,110,180,'Midt mellom 139 og 143 på foto'],
+  ['run','Fra fliskant mot trappa',230,160,300,'Anslått brukbar lengde inklusive tverrveggen'],
+  ['returnWidth','Karm til fliskant ved bryteren',10,2,30,'Ca. 10 ifølge beskrivelsen'],
+  ['hookWall','Fra gjestedør til høyre hjørne',65,40,85,'Anslag inkl. plass til lister'],
+  ['panelDepth','Dybde på det hvite skapet',35,20,65,'Anslag fra modellen'],
+  ['panelLength','Bredde på det hvite skapet',80,50,115,'Anslag fra modellen'],
+  ['dresserWidth','Bredde på kommoden',70,40,125,'Skisse til ny kommode'],
+  ['dresserDepth','Dybde på kommoden',35,22,58,'Med skuffene lukket'],
+];
+export const defaults = Object.fromEntries(fields.map(([id,,v]) => [id,v]));
 
-export const hallWidth = 215;
-export const entranceDepth = 141;
-export const viewDepth = 354;
-const openingLeft = 68;
-const openingRight = 197;
-
-function at(id, item, wall, offset, color) {
-  const alongSide = wall === 'west' || wall === 'east';
-  return {
-    ...item, id, wall, color,
-    x: wall === 'west' ? 0 : wall === 'east' ? hallWidth - item.depth : offset,
-    y: alongSide ? offset + (offset > 122 ? entranceDepth - 122 : 0) : wall === 'return' ? entranceDepth - item.depth : 4,
-    w: alongSide ? item.depth : item.width,
-    d: alongSide ? item.width : item.depth,
-  };
+export const designs = [
+  {
+    id:'bytte', short:'Salvie', name:'En plass til hver', tagline:'Mitt førstevalg',
+    width:200, depth:60, bench:120, seat:42, colors:['#939985','#d3a472','#f2eadc'],
+    idea:'To dype skap på tregulvet gir plass til vinterjakkene. Den gamle skyvedørsgarderoben blir en lang eikebenk med åpen plass til våte sko.',
+    cost:'Benken må tilpasses nisjen. La det være luft under setet, og vent med skuffer til dere har prøvd de høyeste støvlene.',
+    wardrobe:'Gi ytterjakkene det ene skapet. Del det andre i to høyder med ekstra heng og uttrekkbare skohyller nederst.',
+    benchPlan:'En pute i ull kan tas av og vaskes. Sett en kurv med tørr ull i hver ende av hylla over benken.',
+    pin:['Kurver og sitteplass i én nisje','68748833996'], winter:'Sett de tørre vottene i en kurv per person. La de våte ligge luftig på en rist til neste morgen.',
+    summer:'Bytt ut ullkurvene med sykkelhjelm og solhatter. Hverdagsskoene står i par under benken.',
+  },
+  {
+    id:'vinter', short:'Midnattsblå', name:'Vintergarderoben', tagline:'Mest skapplass',
+    width:200, depth:60, bench:79, seat:34, extra:true, bridge:true, colors:['#283449','#b58b58','#dcc5ad'],
+    idea:'Et smalt ekstraskap deler flisveggen med en kort benk. Her får våte klær tørke ute, mens tørre dresser og de tykke jakkene bor bak blå fronter.',
+    cost:'79 + 50 cm tar 129 cm før lister. Det blir en kortere sitteplass. Prøv skapdøra ved benken med noen sittende.',
+    wardrobe:'Bruk det smale skapet til tørre parkdresser og ull. Tørt turutstyr går i overskapet. Begge de brede stammene kan ta store jakker.',
+    benchPlan:'STEGESUND er en bredde- og dybdereferanse. Sjekk om støvlene går inn under setet før dere velger benk.',
+    benchLink:['IKEA STEGESUND',ikea('stegesund-benk-lys-bambus-60632019')],
+    pin:['Sittebenk med kurvplass','41728734044028682'], winter:'Ha ett tørt sett votter og lue i nederste kurv i ekstraskapet. Heng våte votter i klyper under voksenknaggene.',
+    summer:'Gi ekstraskapet til tursekker. Pakk tørr ull øverst, og ha solbriller og solkrem i en boks ved døra.',
+  },
+  {
+    id:'luft', short:'Kritt', name:'Mer albuerom', tagline:'Bredest passasje',
+    width:200, depth:38, bench:100, seat:28, colors:['#e7dfcd','#baa785','#9daa97'],
+    idea:'Grunne skap langs hele venstre vegg gjør det lettere å passere en som kler på seg. Furubenken har et lite rom til skokrem og reflekser.',
+    cost:'Grunne skap krever frontvendt heng eller hyller. Prøv med den største dunjakka. Et skobrett på 35 cm stikker 7 cm ut fra benken.',
+    wardrobe:'Bruk frontvendt heng i den første stammen og hyller til tørre sko i den andre. Flytt lange vinterfrakker til en dypere garderobe ved behov.',
+    benchPlan:'PERJOHAN er bare 28 cm dyp. Prøv sittekomforten og plasseringen av skobrettet. Alternativt kan dere bygge et 38 cm dypt sete.',
+    benchLink:['IKEA PERJOHAN',ikea('perjohan-benk-med-oppbevaring-furu-60485339')],
+    pin:['Åpen hylle og knagger','985231162748197'], winter:'Bruk små bokser foran på hyllene til luer og votter. Sko som drypper blir på flisene.',
+    summer:'Reserver nederste hylle til tørre sandaler. Bytt tykke jakker mot lette vindjakker på frontvendt heng.',
+  },
+  {
+    id:'eik', short:'Spiler', name:'Et lett skille', tagline:'Fire eikespiler',
+    width:200, depth:60, bench:105, seat:40, divider:true, colors:['#c69563','#656a51','#ede6d6'],
+    idea:'Fire smale spiler på høyre side markerer overgangen til tregulvet. To korte hyller mellom spilene tar nøklene og en refleks. Benken og all ny høyskapplass ligger til venstre.',
+    cost:'Ved 216 cm åpningshøyde er standardmodulen fra WoodUpp for høy. Prøv først en pappmal på 28 × 6 cm og sjekk bryteren og begge skapdørene.',
+    wardrobe:'La eikefrontene fortsette fra garderoben til sitteplassen. Bruk én stamme til yttertøy og én til sko og ekstra skift.',
+    benchPlan:'Olivenfarget trekk og skohylle i eik binder benken til spilene på andre siden.',
+    pin:['Spiler med små, forskjøvede hyller','29062360089852892'],winter:'Hold spilehyllene fri for våte votter. Nøkler og refleks får hver sin hylle, ull får egen skuff.',
+    summer:'Solbriller og nøkler på hver sin lille hylle. Sykkelhjelmen henger på en ledig høy knagg.',
+  },
+  {
+    id:'enkelt', short:'Tegl', name:'Barnas benk', tagline:'Lav oppbevaring',
+    width:150, depth:60, bench:125, seat:42, bridge:true, colors:['#9b5140','#cf996b','#e5d9c9'],
+    idea:'En bred benk med barneskuff i den ene enden lar to sitte sammen. Overskap tar sesongklærne, mens den kortere skaprekken gir mer luft mot trappa.',
+    cost:'Dette krever tilpasset snekkerarbeid. Behold minst 75 cm åpent under benken til brettet og prøv hvor langt barneskuffen går ut.',
+    wardrobe:'En bred stamme til voksne og en smal til barnet. Flytt lette, tørre sesongplagg opp i overskapet.',
+    benchPlan:'Sett en lav skuff med grep i barnets høyde i enden av benken. Resten av undersiden forblir åpen for skobrettet.',
+    pin:['Benken som en del av veggen','8092474324820062'],winter:'La barnet finne tørre votter, ullhals og lue i sin egen benkeskuff. La vått tøy tørke før det legges tilbake.',
+    summer:'La barnet velge sandaler og caps fra skuffen selv. Legg vekk ull og vintersko i merkede poser oppe.',
+  },
+];
+export function makeLayout(design, dimensions, showDresser, openWall=false) {
+  const {wallWidth:W,tile:T,run,hookWall,panelDepth,panelLength,dresserWidth,dresserDepth}=dimensions;
+  const {width,depth,seat,bench,extra,bridge,divider,colors}=design;
+  const items=[];
+  const inset=openWall?3:13;
+  function put(id,label,num,x,y,w,d,h,color,note,link) {
+    items.push({id,label,num,x,y,w,d,h,color,note,link,shape:id});
+  }
+  const sy=Math.max(3, (T-bench-(extra?54:0))/2);
+  const color=colors[0], wardrobeDepth=depth===60?58:35.5;
+  put('wardrobe','Garderobe',1,0,T+inset,depth,width,201.2,color,
+    (width===200?'To 100 cm stammer':'Én 100 og én 50 cm stamme')+' fra PAX. Stammedybde '+String(wardrobeDepth).replace('.',',')+' cm. Tegnet dybde inkluderer anslått front. '+design.wardrobe,
+    ['IKEA PAX '+(depth===60?'100 × 58':'100 × 35'),pax(depth===60?'70458203':'30458196')]);
+  put('bench','Sittebenk',2,0,sy,seat,bench,design.id==='vinter'?47:45,'#cd9e70', design.benchPlan,design.benchLink);
+  put('hooks','To knagghøyder',3,W-hookWall+6,0,Math.min(hookWall-12,52),6,170,'#a37646',
+    'Prøv to forskjøvede rader med enkeltknagger, ca. 105 og 170 cm over gulvet. Tilpass nederste rad til barnets rekkevidde og dressens lengde. Hold karm og dørslag fri.',
+    ['IKEA JORDMÅNEN',ikea('jordmanen-knagg-mork-gragronn-30579023')]);
+  put('tray','Skobrett',4,0,sy+4,35,71,3,'#575956','Trekk ut brettet når støvlene drypper. Sett det under den åpne delen av benken etterpå. Sjekk innvendig mål mellom beina.',
+    ['IKEA BAGGMUCK',ikea('baggmuck-skomatte-inne-ute-gra-60329711')]);
+  put('panel','Hvitt skap',5,W-panelDepth,T+13,panelDepth,panelLength,212,'#e8e6dc','Det eksisterende skapet med sikringsskapet blir stående. Åpne dørene helt og mål fri tilgang før dere plasserer kommode eller spiler.');
+  if (showDresser) put('dresser','Lav kommode',6,W-dresserDepth,T+panelLength+21,dresserDepth,dresserWidth,78,design.id==='vinter'?color:colors[2],
+    'På høyre side etter det hvite skapet, der småbordet står. Kommoden er en skisse. Sjekk panelovn, skuffedybde og tilkomst først. Hvis ovnen blir stående her, behold plassen fri.');
+  else put('heater','Panelovn',6,W-5,T+124,5,82,45,'#cac2b2','Mulig plassering fra husmodellen. Mål plasseringen og sjekk ovnens krav til avstand. I denne visningen er kommoden tatt ut.');
+  if (divider) put('divider','Spileskille',7,W-28,T+3,28,6,216,'#bd8959','Spesialtilpasset, på tregulvsiden av bryterfeltet. WoodUpp BM2 er en stilreferanse og trenger minst 236 cm. Prøv å åpne skapet og ytterdøra med en mal på plass.', ['WoodUpp BM2',slats]);
+  if (extra) put('extra','Ekstraskap',7,0,sy+bench+2,60,50,201.2,color,'Ett smalt skap ved enden av sittebenken, på flisene. Mål plass til lister og hengsler.', ['IKEA PAX 50 × 58',pax('70458217')]);
+  if (bridge) put('bridge','Overskap',extra?8:7,0,sy,32,bench,42,color,'Plassbygd med underkant ca. 160 cm over gulvet. Prøv å reise dere fra benken, og sjekk klaringen til spottene.');
+  if (width===150) items[0].second=['IKEA PAX 50 × 58',pax('70458217')];
+  const gap=W-depth-Math.max(panelDepth,showDresser?dresserDepth:0);
+  const free=run-inset-width, spare=T-bench-(extra?52:0);
+  const issues=[];
+  if (free<0) issues.push('Skaprekken går '+(-free)+' cm for langt mot trappa.');
+  else if(free<5) issues.push('Sjekk klaring til lister ved garderoben.');
+  if (spare<6) issues.push('For lite plass til benk, skap og sideklaring på flisene.');
+  if (run<panelLength+13 || (showDresser && run<panelLength+21+dresserWidth)) issues.push('Høyresiden går utenfor tegnet vegglengde.');
+  if (!showDresser && run<206) issues.push('Panelovnen går utenfor tegnet vegglengde.');
+  if (!showDresser && panelLength+13>124) issues.push('Det hvite skapet og panelovnen overlapper. Mål begge før dere går videre.');
+  if (W-hookWall-76 < Math.max(seat,extra?60:0)+5) issues.push('Sjekk om benken eller skapet kommer i konflikt med gjestedøra.');
+  if (hookWall<52) issues.push('Vurder separate knagger på benkeveggen. Dress og sekk kan komme for tett.');
+  if (gap<90) issues.push('Prøv passasjen med pappmal. Det er under 90 cm mellom møblene.');
+  return {...dimensions,openWall,items,gap,free,spare,issues,pin:pin(design.pin[1])};
 }
-
-const wet = at('wet', tray, 'west', 23, '#738283');
-const wetFree = at('wet', tray, 'north', 28, '#738283');
-const wool = '#b1b49c';
-const linen = '#e1d8c5';
-const oak = '#cda374';
-const clay = '#b97660';
-const navy = '#657e80';
-
-export const layouts = [
-  {
-    id: 'bytte', name: 'Bytt vegg', focus: 'Gjenbruk og lukket oppbevaring',
-    palette: 'Støvet salvie, lys eik og varm hvit',
-    finish: 'Gi den gamle kommoden en lys topplate eller behold treverket. En vaskbar, lys pute gjør skobenken mer innbydende.',
-    imageAlt: 'Salviegrønt skap og lys kommode på hver sin side av entréen, med åpen skobenk i nisjen.',
-    swatches: ['#aeb397', '#cda374', '#e9dfca'],
-    description: 'Riv speilskapet. Sett et grunt garderobeskap på kommodeveggen og flytt kommoden over på motsatt side. En benk i entréen gir barna en egen plass.',
-    tradeoff: 'Prøv denne først hvis kommoden passer på motsatt vegg. De tykkeste vinterjakkene tar mye plass i et grunt skap.',
-    goods: [
-      at('bench', nipasen, 'west', 9, navy),
-      at('coats', pax, 'east', 142, wool),
-      at('drawers', dresser, 'west', 153, oak),
-      { ...wet, x: 42 },
-    ],
-    winter: [
-      ['Våte sko', 'wet', 'Sett støvler på brettet ved benken. Tørre sko går på hylla under setet.'],
-      ['Dress og sekk', 'bench', 'Dress på den lave ytterknaggen, sekk på den andre. Dressen kan dryppe over skobrettet.'],
-      ['Jakker', 'coats', 'Bruk frontvendt heng til de voksnes hverdagsjakker. Legg ekstra yttertøy på øverste hylle eller i sesonglager.'],
-      ['Luer og votter', 'drawers', 'Én kurv per person i den øverste skuffen. Legg vått til tørk før det går i skuffen.'],
-    ],
-    summer: [
-      ['Sko', 'bench', 'Sandaler og joggesko under benken. Brettet ved siden av tar våte sko etter regnvær.'],
-      ['Regntøy og sekk', 'bench', 'Regnjakka over skobrettet, sekken på den andre lave knaggen.'],
-      ['Jakker', 'coats', 'Lette jakker fremst. Sett vintersko og ekstra vintertøy i esker øverst.'],
-      ['Caps og småting', 'drawers', 'Bruk den øverste skuffen til caps og solkrem. Nøkler kan ligge i et fat på toppen.'],
-    ],
-  },
-  {
-    id: 'vinter', name: 'Vinterbasen', focus: 'Mest plass til vinterjakker',
-    palette: 'Varm grå, dempet oliven og kull',
-    finish: 'Bruk matte fronter, en benkepute med avtakbart trekk og et mørkt skobrett som går i ett med flisene.',
-    imageAlt: 'Dype garderobeskap med vinterjakker, et lyst skoskap og åpen tørkeplass.',
-    swatches: ['#a59580', '#68755f', '#414444'],
-    description: 'To dype garderobemoduler tar voksenjakkene. Et eget skoskap rett overfor gir tørre sko fast plass, og vått tøy blir ved inngangen.',
-    tradeoff: 'Her får dere vanlig sidevendt heng. Dype skap og utvippbare sko kan kreve at én venter mens den andre åpner.',
-    goods: [
-      at('bench', nipasen, 'west', 9, navy),
-      at('coats', platsa, 'east', 144, wool),
-      at('shoes', terpet, 'west', 168, linen),
-      { ...wet, x: 42 },
-    ],
-    winter: [
-      ['Våte sko', 'wet', 'Sett snø og slaps på brettet først. Flytt tørre sko til TERPET og la høye støvler stå ved benken.'],
-      ['Dress og sekk', 'bench', 'Heng dressen på knaggen ved brettet og sekken noen knagger unna.'],
-      ['Jakker', 'coats', 'Bruk én modul til vinterjakker på stang og én til ekstra jakker, skibukser og kasser.'],
-      ['Luer og votter', 'coats', 'Sett lave, merkede kurver i skapet slik at barnet når sin egen kurv.'],
-    ],
-    summer: [
-      ['Sko', 'shoes', 'Hver avdeling får en eier eller skotype. Bare dagens sko står framme.'],
-      ['Regntøy og sekk', 'bench', 'Regntøyet får luft på knaggen. Sekken blir i samme høyde hele året.'],
-      ['Jakker', 'coats', 'Én stang holder til sommerens jakker. Bruk den andre delen til pakket vintertøy.'],
-      ['Caps og småting', 'coats', 'Bytt ut votteskuffa med en kurv for caps, solkrem og sykkellykter.'],
-    ],
-  },
-  {
-    id: 'luft', name: 'Åpen entré', focus: 'Mest gulvplass ved døra',
-    palette: 'Varm hvit, terrakotta og lin',
-    finish: 'Et høyt speil og noen få knagger gir funksjon på veggen som frigjøres. La den mørke flisa og eksisterende treverket få stå fram.',
-    imageAlt: 'Åpen flislagt entré med veggspeil og lave knagger, omgitt av grunne skap.',
-    swatches: ['#e8e1cc', '#b97660', '#c6b391'],
-    description: 'La veggen der speilskapet sto få speil og lave knagger. Flytt oppbevaringen inn i gangen med PAX og et skoskap som bygger bare 17 cm.',
-    tradeoff: 'Gir rom til å kle på seg i entréen. Dere får ingen fast sitteplass her og lite åpen tørkeplass til flere dresser samtidig.',
-    goods: [
-      at('hooks', hooks, 'west', 9, clay),
-      at('coats', pax, 'east', 149, linen),
-      at('shoes', stall, 'west', 162, wool),
-      { ...wet, x: 12 },
-    ],
-    winter: [
-      ['Våte sko', 'wet', 'Sko og støvler på brettet. Sett bare tørre, lave sko i STÄLL.'],
-      ['Dress og sekk', 'hooks', 'Dress over brettet, sekk på egen lav knagg med litt avstand til dressen.'],
-      ['Jakker', 'coats', 'Ha jakker i daglig bruk i PAX. Legg ekstra parkaser og skitøy i sesonglager.'],
-      ['Luer og votter', 'coats', 'En grunn kurv på nederste hylle gjør det enkelt å finne begge vottene.'],
-    ],
-    summer: [
-      ['Sko', 'shoes', 'Sett sandaler og joggesko rett i skoskapet. Brettet blir igjen til regnværsdager.'],
-      ['Regntøy og sekk', 'hooks', 'Regnjakke og sekk på hver sin knagg. Plassen ved speilet holdes fri.'],
-      ['Jakker', 'coats', 'Heng lette jakker på frontstangen. Bruk resten av skapet til vinteresker.'],
-      ['Caps og småting', 'coats', 'En lav hylle til caps og solkrem. Legg nøkler på skoskapets topp.'],
-    ],
-  },
-  {
-    id: 'eik', name: 'Skille med hyller', focus: 'Egen barnesone ved døra',
-    palette: 'Lys eik, ull og dempet grønn',
-    finish: 'La den øvre delen av reolen slippe gjennom lys. Bruk to uttakbare kurver i samme materiale, og la skobrettet få bli på flisa.',
-    imageAlt: 'Lav eikereol med åpne spiler, små kurver og lave barneknagger ved overgangen til gangen.',
-    swatches: ['#cda374', '#dfd2b5', '#8e987b'],
-    description: 'En lav, åpen reol rett inn til venstre markerer overgangen til gangen. Kurver og lave knagger vender mot flisene. En grunn garderobe tar de voksnes jakker.',
-    tradeoff: 'Reolen trenger innfesting og må tilpasses åpningen. Prøv først samme fotavtrykk med papp eller en eske på gulvet.',
-    goods: [
-      at('divider', screen, 'return', 2, oak),
-      at('coats', dividerWardrobe, 'east', 141, wool),
-      at('shoes', stall, 'west', 165, linen),
-      { ...wetFree, x: 12, y: 51 },
-    ],
-    winter: [
-      ['Våte sko', 'wet', 'Brettet ligger foran reolen. Når skoene er tørre, går de i STÄLL.'],
-      ['Dress og sekk', 'divider', 'Dress på entrésiden over brettet, sekk på sideknagg eller i eget rom i reolen.'],
-      ['Jakker', 'coats', 'Gi hver voksen én frontvendt stang. Legg sesongreserven høyt eller et annet sted.'],
-      ['Luer og votter', 'divider', 'Lave kurver til luer og votter. La våte votter tørke på et åpent brett.'],
-    ],
-    summer: [
-      ['Sko', 'shoes', 'Tørre sko går i STÄLL. Brettet ved reolen er klart når det regner.'],
-      ['Regntøy og sekk', 'divider', 'Bruk knaggen til regntøy. Sekken får samme rom i reolen hele året.'],
-      ['Jakker', 'coats', 'Lette jakker i skapet. Bruk øverste hylle til esker med vintertilbehør.'],
-      ['Caps og småting', 'divider', 'Caps og solkrem i de lave kurvene, nøkler i et lite fat på øverste hylle.'],
-    ],
-  },
-  {
-    id: 'enkelt', name: 'Åpent og enkelt', focus: 'Færrest nye møbler',
-    palette: 'Beige stål, tre og teglrødt',
-    finish: 'Ta opp fargen i benkeputen i en liten vaskbar matte. Mal kommoden bare hvis dagens overflate skurrer mot stativet.',
-    imageAlt: 'Åpent entréstativ med enkle skohyller, lav kommode og mørke skobokser.',
-    swatches: ['#c4b49e', '#a96e54', '#4b5352'],
-    description: 'Bytt speilskapet med et åpent entrémøbel. Behold kommoden der den står, og sett to grunne skobokser rett overfor.',
-    tradeoff: 'Enkel å prøve ut og god til daglig lufting. Alt yttertøyet er synlig, og dere trenger et annet sted til vinterreserven.',
-    goods: [
-      at('bench', trappedal, 'west', 12, clay),
-      at('drawers', dresser, 'east', 143, oak),
-      at('shoes', trones, 'west', 155, navy),
-      { ...wet, x: 46 },
-    ],
-    winter: [
-      ['Våte sko', 'wet', 'Brettet tar dagens våte sko. Tørre hverdagssko går i TRONES. Store støvler trenger egen plass i reolen.'],
-      ['Dress og sekk', 'bench', 'Sett to lave knagger ved siden av stativet og heng dressen nærmest brettet.'],
-      ['Jakker', 'bench', 'Heng bare én aktiv vinterjakke per person i stativet. Resten må ligge i sesonglager.'],
-      ['Luer og votter', 'drawers', 'Bruk én kurv per person i kommoden. La vått tøy tørke ved stativet først.'],
-    ],
-    summer: [
-      ['Sko', 'shoes', 'Sandaler i de grunne skoboksene. La joggesko til daglig bruk stå på nederste hylle.'],
-      ['Regntøy og sekk', 'bench', 'Lette jakker på stativet, barnets regntøy og sekk på de lave knaggene.'],
-      ['Jakker', 'bench', 'Åpent stativ holder til de lette jakkene. Vinterpakkene får plass utenfor entréen.'],
-      ['Caps og småting', 'drawers', 'Bytt votteskuffa til caps, solkrem og småting til sykkelturer.'],
-    ],
-  },
-];
-
-export const walls = [
-  [0, 0, 0, viewDepth], [0, 0, 102, 0], [173, 0, hallWidth, 0],
-  [hallWidth, 0, hallWidth, 12], [hallWidth, 88, hallWidth, viewDepth],
-  [0, entranceDepth, openingLeft, entranceDepth], [openingRight, entranceDepth, hallWidth, entranceDepth],
-];
-export const doors = [
-  { x: hallWidth, y: 12, span: 76, start: Math.PI / 2, end: 0, label: 'Ytterdør' },
-  { x: 102, y: 0, span: 71, start: 0, end: Math.PI / 2.8, label: 'Kontordør' },
-];

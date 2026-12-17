@@ -49,7 +49,7 @@ function projection(width, height, spatial, W, L, items) {
 }
 
 export function drawRoom(canvas, layout, {spatial, selected, season}) {
-  const {wallWidth: W, tile: T, run, hookWall, returnWidth, items} = layout;
+  const {wallWidth: W, tile: T, run, hookWall, returnWidth, wallSpan, items} = layout;
   const L = T + run;
   const Wdoor = W - hookWall;
   const entryEnd = T - returnWidth;
@@ -72,7 +72,7 @@ export function drawRoom(canvas, layout, {spatial, selected, season}) {
     [-6,-6,6,L+6], [0,-6,Wdoor-76,6], [Wdoor,-6,hookWall+6,6],
     [W,0,6,entryStart], [W,entryEnd,6,L-entryEnd],
   ];
-  if (!layout.openWall) walls.push([0,T,65,10]);
+  if (!layout.openWall) walls.push([0,T,wallSpan,10]);
   function path(pts, fill, stroke, lineWidth = .75) {
     ctx.beginPath();
     pts.forEach(([x,y],i) => i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
@@ -173,10 +173,12 @@ export function drawRoom(canvas, layout, {spatial, selected, season}) {
       const p = rect(i*W/4,j*T/3,W/4,T/3);
       face(p,shade(p,tileColors[(i+2*j)%4],tileColors[(i+j+1)%4]),'#e3dfd3',.85);
     }
-    face(rect(65,T,W-65-cut,10),'#aaa8a0','#e3dfd3');
-    line([[65,T+10],[W-cut,T+10],[W-cut,T],[W,T]],'#90785a',1.6);
+    face(rect(wallSpan,T,W-wallSpan-cut,10),'#aaa8a0','#e3dfd3');
+    line([[wallSpan,T+10],[W-cut,T+10],[W-cut,T],[W,T]],'#90785a',1.6);
     // Woven mat inside the entry door.
-    const y=entryStart+5, d=entryEnd-y-5, x=W-54;
+    const tray=item('tray');
+    const y=Math.max(entryStart+5, tray ? tray.y+tray.d+3 : 0);
+    const d=entryEnd-y-5, x=W-54;
     surface(rect(x,y,52,d,.25),'#ac865e',4);
     face(rect(x+1,y+1,50,d-2,.4),winter?'#b5966d':'#d2ba8e','#70553770');
     for (let j=4; j<d-2; j+=5) {
@@ -230,80 +232,100 @@ export function drawRoom(canvas, layout, {spatial, selected, season}) {
     for (const p of gap) disc(point(p),2.4,'#a74721',paper,.7);
   }
   function boots({x,y,w,d,h,color}) {
+    // LAKO is parallel to the back wall. Wet footwear faces the room.
     box(x,y,w,d,0,h,color);
     face(rect(x+1,y+1,w-2,d-2,h),'#545951');
-    for(let k=3;k<d-1;k+=3) line([[x+2,y+k,h],[x+w-2,y+k,h]],'#fff8e54d',.55);
-    const count = d>57 ? 6 : 4;
-    for(let i=0;i<count;i++) {
-      const u=x+w*.42, v=y+d*(i+.5)/count;
-      const leather = (winter ? ['#785339','#253e42','#a37a49'] : ['#e7dbc6','#68877a','#d48a50'])[Math.floor(i/2)];
-      const r=Math.min(4,d/count*.39);
-      oval(u+3,v,h+.5,11,r+.45,'#3c352b');
-      box(u-6,v-r,17,r*2,h+1,winter?6:4,leather);
-      oval(u+4,v,h+(winter?7:5),8,r,leather);
+    for(let k=3;k<w-1;k+=3) line([[x+k,y+2,h],[x+k,y+d-2,h]],'#fff8e54d',.65);
+    for(let i=0;i<4;i++) {
+      const u=x+w*(i+.5)/4, v=y+d*.37;
+      const leather=(winter?['#785339','#253e42']:['#e7dbc6','#68877a'])[Math.floor(i/2)];
+      const r=i<2?4.7:3.8;
+      const len=i<2?21:16;
+      oval(u,v+len/4,h+.5,r+.45,len*.61,'#3c352b');
+      box(u-r,v-5,r*2,len,h+1,winter?6:4,leather);
+      oval(u,v+len-6,h+(winter?7:5),r,5,leather);
       if (winter) {
-        box(u-6,v-r,9,r*2,h+4,15,leather);
-        oval(u-1,v,h+19,5,r+.1,'#e7d4b6');
-        oval(u-1,v,h+20,3,r*.65,'#4d453c');
+        const cuff=i<2?21:16;
+        box(u-r,v-5,2*r,9,h+4,cuff-4,leather);
+        oval(u,v-.5,h+cuff,r+.1,4.5,'#e7d4b6');
+        oval(u,v-.5,h+cuff+1,r*.65,3,'#4d453c');
       } else {
-        for(const k of [0,2,4]) line([[u+k,v-r+1,h+5.3],[u+k,v+r-1,h+5.3]],chalk,.8);
+        for(const k of [0,2,4]) line([[u-r+1,v+k,h+5.3],[u+r-1,v+k,h+5.3]],chalk,.8);
       }
     }
   }
-  function bench({x,y,w,d,h,color}) {
-    const tray=item('tray');
-    const enclosed=item('bridge') && !item('extra');
-    const upholstery=item('divider')?'#7a805d':'#e6d8be';
-    if (spatial) {
-      box(x,y,w,2,0,h,color);
-      box(x,y,2,d,0,h,color);
-      if (tray) boots(tray);
-      if (enclosed) {
-        const partition=y+79;
-        box(x,partition,w,d-79,3,h-7,color);
-        face(side(x+w,partition+2,d-83,6,h-14),tone(color,.13));
-        line([[x+w,partition+17,h-15],[x+w,partition+28,h-15]],ink,2);
+  function bench({x,y,w,d,h,color,sku}) {
+    if (sku==='smastad') {
+      // One rolling drawer, recessed behind the white outer frame.
+      const white='#f5f3ed';
+      box(x,y,w,d,h-3,3,white);
+      if (spatial) {
+        for (const a of [y,y+d-2]) box(x,a,w,2,0,h-3,white);
+        box(x+1,y+2.5,w-2,d-5,2,h-8,white);
+        face(side(x+w-1,y+2.5,d-5,h-7,1.5),'#958d80');
+        const arc=Array.from({length:17},(_,i)=>[x+w+2.3,y+d/2+6.5*Math.cos(i*Math.PI/16),h-7-6.5*Math.sin(i*Math.PI/16)]);
+        face(arc,white,lead,.7);
+      } else {
+        line([[x+w-2,y+2],[x+w-2,y+d-2]],lead,1);
+        face(rect(x+w,y+d/2-6.5,2.3,13),white,lead,.6);
       }
-      box(x,y+d-2,w,2,0,h,color);
-      box(x,y,w,d,h-4,4,oak);
-      if (!item('bridge') && d>=120) {
-        // Open shelf above the long oak bench, with two woven baskets.
-        box(x,y,27,d,171,3,oak);
-        for (const u of [y+4,y+d-35]) {
-          box(x+2,u,23,31,174,19,'#bc915e');
-          for (let z=176;z<193;z+=3) line([[x+25,u,z],[x+25,u+31,z]],'#efcd9c',.7);
-          box(x+1,u-1,25,33,192,2,'#bd9565');
-          face(side(x+25,u+11,9,184,3),'#745433');
+      return;
+    }
+    const pieces=sku==='ragg'?2:1;
+    const span=d/pieces;
+    const wood=sku==='ragg'?'#d5ad75':color;
+    for (let j=0;j<pieces;j++) {
+      const a=y+span*j;
+      const leg=sku==='stege'?2.2:3.6;
+      if (spatial) {
+        for(const yy of [a+1,a+span-leg-1]) {
+          for (const xx of [x+1,x+w-leg-1]) box(xx,yy,leg,leg,0,h-3,wood);
+          box(x+1,yy,w-2,leg,h-8,5,wood);
+        }
+        if (sku==='ragg') {
+          // Separate pine benches, each with 16 cm clear below its shelf.
+          box(x+2,a+2,w-4,span-4,16,2.2,wood);
+          for (let k=1;k<4;k++) {
+            const v=x+2+(w-4)*k/4;
+            line([[v,a+2,18.2],[v,a+span-2,18.2]],edge,.6);
+          }
+        }
+        if (sku==='stege') {
+          for(let k=0;k<6;k++) box(x+3+k*(w-8)/5,a+2,1.7,span-4,14,1.7,wood);
+        }
+        if (sku==='per' || sku==='other') {
+          const drawer=sku==='other', frontHeight=drawer?h-10:13;
+          box(x+1,a+3,w-2,span-6,h-3-frontHeight,frontHeight,wood);
+          face(side(x+w-1,a+5,span-10,h-frontHeight-2,frontHeight-2),tone(wood,.1));
+          line([[x+w,a+span/2-5,h-8],[x+w,a+span/2+5,h-8]],'#695139',1.5);
         }
       }
-    } else {
-      face(rect(x,y,w,d),oak);
-    }
-    // A piped linen seat, shown in section in plan so the tray can be read.
-    const padded = spatial ? w-2 : w*.58;
-    const cushion = rect(x+1,y+1,padded,d-2,h+1);
-    face(cushion,shade(cushion,upholstery,tone(upholstery,.4)));
-    face(rect(x+3,y+3,padded-4,d-6,h+2),upholstery,'#c8b699',.7);
-    for (let i=12;i<d-7;i+=18) for (const f of [.3,.7]) {
-      disc(point([x+padded*f,y+i,h+2]),1,'#bfa887');
-    }
-    if (!spatial && tray && selected===tray.id) {
-      boots(tray);
-    } else if (!spatial && tray) {
-      ctx.save();
-      face(rect(x+padded+1,y,Math.max(w,tray.w)-padded-1,d),'#e5d4ae',null);
-      ctx.clip();
-      boots(tray);
-      ctx.restore();
+      box(x,a,w,span,h-3,3,wood);
+      if (sku==='alh') {
+        const pad=rect(x+1,a+1,w-2,span-2,h+.1);
+        face(pad,shade(pad,'#727652','#949973'));
+        face(rect(x+2,a+2,w-4,span-4,h+.2),'#828862','#d8d6b3',.55);
+      } else {
+        const boards=sku==='ragg'?4:3;
+        for(let k=1;k<boards;k++) {
+          const v=x+w*k/boards;
+          line([[v,a,h],[v,a+span,h]],'#82583865',.7);
+        }
+        for(const u of [x+3,x+w-3]) for(const v of [a+3,a+span-3]) {
+          disc(point([u,v,h]),.9,'#8b6544');
+        }
+      }
     }
   }
   function wardrobe(it) {
     const {x,y,w,d,h,color,shape} = it;
     const overhead=shape==='bridge';
     const z=base(it);
-    const n = Math.max(1,Math.round(d/52));
+    const n = Math.max(1,Math.round(d/(overhead?35:52)));
     if (!spatial && overhead) {
-      dash(() => face(rect(x+1,y+1,w-2,d-2),'#f8f1dc26',ink,1.25),[4,3]);
+      for (let j=0;j<n;j++) {
+        dash(() => face(rect(x+1,y+j*d/n+1,w-2,d/n-2),'#f8f1dc36',ink,1.15),[4,3]);
+      }
       return;
     }
     const plinth = overhead?0:6;
@@ -315,16 +337,26 @@ export function drawRoom(canvas, layout, {spatial, selected, season}) {
       if (spatial) {
         const p=side(x+w,a+.55,b-1.1,z+plinth+.7,h-plinth-1.5);
         face(p,shade(p,tone(color,-.03),tone(color,.14)),'#493f3380');
+        if (overhead) {
+          if (j>0) line([[x,a,z+h],[x+w,a,z+h]],edge,.8);
+          continue;
+        }
+        if (shape==='extra') {
+          const mirror=side(x+w,a+2,b-4,plinth+2,h-plinth-4);
+          face(mirror,shade(mirror,'#9aadaa','#dce5e3'));
+          for (const u of [96,108]) line([[x+w,a+6,u],[x+w,a+b-6,u+42]],'#fff9ed77',2);
+          continue;
+        }
         face(side(x+w,a+3.8,b-7.6,z+plinth+4,h-plinth-8),'#fffeef0a','#463e311f');
-        const c=overhead?z+6:h*.53;
-        line([[x+w+.4,grip,c-3],[x+w+1.6,grip,c-3],[x+w+1.6,grip,c+5],[x+w+.4,grip,c+5]],'#554834',2);
-        line([[x+w+.8,grip,c-2],[x+w+.8,grip,c+4]],'#deb367',.8);
+        const c=h*.53;
+        line([[x+w,grip,c],[x+w+2.4,grip,c]],'#554834',1.3);
+        disc(point([x+w+2.4,grip,c]),Math.max(1.1,scale*1.05),'#d9aa57','#604c2b',.6);
       } else {
         face(rect(x+1,a+1,w-2,b-2),tone(color,.15));
         face(rect(x+w-3,a+1,3,b-2),tone(color,-.06));
         line([[x+3,a+3],[x+w-5,a+b-3]],'#58493640',.8);
         line([[x+w-5,a+3],[x+3,a+b-3]],'#58493640',.8);
-        disc(point([x+w+1,grip]),1.9,'#665238');
+        if (shape!=='extra') disc(point([x+w+2.4,grip]),Math.max(1.2,scale*1.05),'#665238');
       }
     }
   }
@@ -390,17 +422,20 @@ export function drawRoom(canvas, layout, {spatial, selected, season}) {
       }
     }
   }
-  function hooks({x,y,w,d,h,color}) {
-    const zlow = h*.62;
-    for (const z of spatial?[h-4,zlow]:[zlow]) {
-      box(x,y,w,3,z,4,color);
-      for (let j=0;j<5;j++) {
-        const cx=x+w*(j+.5)/5;
-        line([[cx,y+2,z+2],[cx,y+8,z+3]],'#865d39',2);
-        disc(point([cx,y+8,z+3]),Math.max(1.7,scale*1.7),'#b6834b',edge,.6);
+  function hooks({x,y,w,d,h,color,sku}) {
+    const zlow=105, rail=sku!=='single';
+    const count=rail?6:2;
+    const pegX=j=>x+w*(j+.5)/count;
+    for (const z of spatial?[h,zlow]:[zlow]) {
+      if (rail) box(x,y,w,1.5,z-2.5,5,color);
+      for (let j=0;j<count;j++) {
+        const u=pegX(j);
+        if (!rail) box(u-5,y,10,1,z-3,6,color);
+        line([[u,y+1,z],[u,y+d,z+1]],'#865d39',2);
+        disc(point([u,y+d,z+1]),Math.max(1.7,scale*1.7),'#b6834b',edge,.6);
       }
     }
-    const cx=x+w*.3, cy=y+9, r=Math.min(12,w*.22);
+    const cx=pegX(rail?1:0), bx=pegX(rail?4:1), cy=y+d, r=Math.min(11,w*.18);
     if (spatial) {
       const coat=(z,len,col,accent)=>{
         const p=(u,v)=>[cx+r*u,cy,z-len*v];
@@ -412,23 +447,19 @@ export function drawRoom(canvas, layout, {spatial, selected, season}) {
         line([p(.76,.25),p(.9,.74)],edge,.7);
         line([p(-.8,.88),p(.8,.88)],chalk,1.4);
       };
-      coat(h-3,winter?52:38,winter?'#a67446':'#e2be80',winter?'#8f5a39':'#c69661');
+      coat(h,winter?52:38,winter?'#a67446':'#e2be80',winter?'#8f5a39':'#c69661');
       coat(zlow,winter?69:45,winter?'#50798b':'#88a07f',winter?'#397568':'#467555');
-      const bx=x+w*.74;
       line([[bx-6,cy,zlow-10],[bx,cy,zlow+1],[bx+6,cy,zlow-10]],'#71432f',2);
       box(bx-9,cy-3,18,8,zlow-37,28,'#ac643e');
       face(end(bx-7,cy+5,14,zlow-34,12),'#b7744c');
       line([[bx-6,cy+5,zlow-25],[bx+6,cy+5,zlow-25]],chalk,1);
-    } else {
-      oval(cx,cy+1,0,r*1.12,6,winter?'#50798b':'#88a07f',edge);
-      oval(x+w*.73,cy,0,r*.84,5,'#af6b49',edge);
     }
   }
   function furniture(it) {
     const {x,y,w,d,h,color,shape}=it;
     // The nearest tall units can hide the selected seat, shoe tray or slats.
     // Fade only the obstructing unit, preserving its true outer dimensions.
-    const revealBench = ['bench','tray','bridge'].includes(selected);
+    const revealBench = ['bench','bridge'].includes(selected);
     const fade = spatial && (shape==='extra' && revealBench ||
       shape==='panel' && (selected==='divider' || revealBench) ||
       shape==='wardrobe' && revealBench);
@@ -436,18 +467,16 @@ export function drawRoom(canvas, layout, {spatial, selected, season}) {
     if (['wardrobe','extra','bridge'].includes(shape)) wardrobe(it);
     if (shape==='hooks') hooks(it);
     if (shape==='bench') bench(it);
-    if (shape==='tray' && !item('bench')) boots(it);
+    if (shape==='tray') boots(it);
     if (shape==='dresser' || shape==='panel') cabinet(it);
     if (shape==='divider') {
-      for(let j=0;j<4;j++) {
-        const a=x+j*w/4;
-        box(a,y,w*.15,d,0,h,color||oak);
-        line([[a+w*.07,y+d,0],[a+w*.07,y+d,h]],'#78422544',.8);
+      for(let j=0;j<it.slats;j++) {
+        const a=x+j*(w-2.1)/(it.slats-1);
+        box(a,y,2.1,4.5,0,h,color||oak);
+        line([[a+1.05,y+4.5,0],[a+1.05,y+4.5,h]],'#78422544',.8);
       }
-    }
-    if (shape==='divider' && spatial) {
-      box(x,y-4,w*.64,d+4,106,2,color);
-      box(x+w*.36,y-4,w*.64,d+4,132,2,color);
+      box(x,y,w*.5+1.05,d,106,2,color);
+      box(x+w*.5-1.05,y,w*.5+1.05,d,132,2,color);
     }
     if (shape==='heater') {
       box(x,y,w,d,6,h-6,color);
@@ -483,6 +512,10 @@ export function drawRoom(canvas, layout, {spatial, selected, season}) {
       dimension([-6,0],[-6,T],22,fmt(T));
       dimension([-6,T],[-6,L],22,fmt(run));
       dimension([0,L],[W,L],23,fmt(W));
+      if (item('divider')) {
+        const from=layout.opposite,to=item('divider').x;
+        dimension([from,T+6],[to,T+6],-15,fmt(layout.opening));
+      }
       const left=item('wardrobe'), other=[item('dresser'),item('panel')].filter(Boolean).sort((a,b)=>a.x-b.x)[0];
       if (left && other) {
         const y=other.y+Math.min(other.d,left.y+left.d-other.y)*.5;
@@ -497,9 +530,9 @@ export function drawRoom(canvas, layout, {spatial, selected, season}) {
       }
     } else {
       const [x,y]=point([W+5,(entryStart+entryEnd)/2,3]);
-      const tx=clamp(x+30,36,width-35);
-      path([[x,y],[tx,y-23]],null,lead,1);
-      label('Ytterdør',[tx,y-31],0,10.5,ink,paper);
+      const tx=clamp(x+38,36,width-35);
+      path([[x,y],[tx,y+14]],null,lead,1);
+      label('Ytterdør',[tx,y+22],0,10.5,ink,paper);
       const [ex,ey]=point([W*.63,L,0]);
       label('Mot trapp',[ex-12,ey+18],0,10.5,ink,paper);
     }
@@ -508,7 +541,7 @@ export function drawRoom(canvas, layout, {spatial, selected, season}) {
     const {x,y,w,d,h,shape}=it;
     const z=shape==='hooks'?30:base(it);
     const height=shape==='hooks'?h+5:base(it)+h;
-    const depth=shape==='hooks'?Math.max(14,d):d;
+    const depth=shape==='hooks' && spatial ? Math.max(10,d) : d;
     const outline=spatial?[[x,y,height],[x+w,y,height],[x+w,y,z],[x+w,y+depth,z],[x,y+depth,z],[x,y+depth,height]]
       :rect(x,y,w,depth);
     face(outline,'#ffeed119','#fffaee',4);
@@ -519,8 +552,8 @@ export function drawRoom(canvas, layout, {spatial, selected, season}) {
     switch(shape) {
       case 'bench': return point(spatial && item('extra') ?
         [x+w*.88,y+d*.26,h+3] : [x+w*.51,y+d*.68,h+3]);
-      case 'tray': return point([x+w*.93,y+d*.33,h+8]);
-      case 'hooks': return point([x+w*.55,y+6,h*.8]);
+      case 'tray': return point([x+w*.32,y+d*.78,h+5]);
+      case 'hooks': return point([x+w*.78,y+3,139]);
       case 'divider': return point([x+w*(spatial ? .88 : .57),y+d/2,h*.92]);
       case 'bridge': return point([x+w*.35,y+d*.15,base(it)+h*.6]);
       case 'extra': return point([x+w*.65,y+d*.65,h*.78]);
@@ -564,7 +597,7 @@ export function drawRoom(canvas, layout, {spatial, selected, season}) {
   for (const shape of ['hooks','tray','bench','bridge','extra']) {
     if (item(shape)) furniture(item(shape));
   }
-  if (spatial && !layout.openWall) box(0,T,65,10,0,26,'#ded8ca');
+  if (spatial && !layout.openWall) box(0,T,wallSpan,10,0,26,'#ded8ca');
   for (const shape of ['wardrobe','divider','panel','dresser','heater']) {
     if (item(shape)) furniture(item(shape));
   }

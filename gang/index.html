@@ -8,13 +8,13 @@
   <meta name="description" content="Sammenlign fem forslag til en liten gang. Test egen veggbredde, garderobe og plass til våte støvler gjennom året.">
   <title>Gangplanen · Personlig</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23193e33'/%3E%3Cpath d='M8 25V7h16v18M14 25V12h10' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.js"></script>
+  <link rel="stylesheet" href="./style.css?v=20261217-4">
+  <script type="module" src="./app.js?v=20261217-4"></script>
 </head>
 <body>
   <header><div class="wrap row">
     <a href="../" class="back"><svg viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M3 12h18"/></svg> Personlig</a>
-    <nav><a href="#alternativer">Sammenlign</a><a href="#maal">Rommet</a><a href="#detaljer">Møbler</a></nav>
+    <nav><a href="#alternativer">Sammenlign</a><a href="#maal">Rommet</a><a href="#produkter">Produkter</a></nav>
   </div></header>
   <main class="wrap">
     <div class="row heading">
@@ -50,12 +50,41 @@
         <h2 id="title" aria-live="polite"></h2>
         <p id="idea"></p>
         <div id="stats"></div>
+        <div id="screen" hidden>
+          <span>Bredde på spileskillet</span>
+          <div class="switch" role="group" aria-label="Bredde på spileskillet">
+            <button data-width="71.6">71,6 cm</button><button data-width="60">60 cm</button>
+          </div>
+        </div>
         <p class="muted" id="status" role="status"></p>
+        <a class="primary" href="#produkter" id="shop">Se produkter og mål ↓</a>
         <div class="row daily"><h3 id="daily"></h3><a href="#maal">Endre mål ↓</a></div>
         <div id="routine"></div>
 
       </section>
     </div>
+    <section class="block" id="produkter">
+      <div>
+        <p class="eyebrow">Produkter til forslaget</p>
+        <h2 id="list-title"></h2>
+        <div id="sets" role="group" aria-label="Velg produktliste"></div>
+        <p class="muted">Oppgitte produktmål per enhet, i rekkefølgen bredde × dybde × høyde. Målene i skissen gjelder hele møbelgruppen. Farger og innbygging på interiørbildene er til inspirasjon.</p>
+        <p id="calculation"></p>
+        <div id="woodupp" hidden>
+          <h3>WoodUpp som forbilde</h3>
+          <p>Embrace måler 71,6 × 8 cm og krever 236–252 cm i høyden. Under åpningen på 216 cm mangler det minst 20 cm. Derfor viser skissen et spesiallaget skille med egne hyller.</p>
+          <a href="https://woodupp.no/products/embrace-room-divider-basic-module-1-bm1-236-252-cm" target="_blank" rel="noopener noreferrer">BM1 med sju spiler ↗</a>
+          <a href="https://woodupp.no/cdn/shop/files/3701-Measured-Drawing-of-Basis-Module-1-236-252-cm-1-1-for-web-scaled.jpg?v=1780297504&amp;width=1200" target="_blank" rel="noopener noreferrer">Måltegning ↗</a>
+          <a href="https://woodupp.no/products/embrace-room-divider-basic-module-2-bm2-236-252-cm" target="_blank" rel="noopener noreferrer">BM2 for hyller ↗</a>
+        </div>
+        <p id="conditional" class="muted"></p>
+        <a class="text" href="#maal">Kontroller rommål ↓</a>
+      </div>
+      <div><div class="row product-heading"><h3>Handleliste</h3><a href="#forslag">Se forslaget ↑</a></div>
+        <div id="basket"></div>
+        <p class="muted">Kontrollert mot produktsidene 17. desember 2026. Sjekk lager og festemidler for veggen deres. Hvert produkt åpnes hos butikken.</p>
+      </div>
+    </section>
     <section class="block" id="maal">
       <div>
         <p class="eyebrow">Rommet sett fra trappa</p>
@@ -78,7 +107,7 @@
     <section class="block" id="detaljer">
       <div>
         <p class="eyebrow" id="chosen"></p>
-        <h2>Møbler og materialer</h2>
+        <h2>Plassering og detaljer</h2>
         <p id="tradeoff"></p>
         <p class="muted">Målene under er bredde, dybde og høyde i skissen. Front, håndtak, innredning og foringer må kontrolleres før bestilling.</p>
         <div id="sources"></div>
@@ -89,7 +118,7 @@
       <p class="eyebrow">Alle fem med samme rommål</p>
       <h2>Sammenlign forslagene</h2>
       <div id="comparison"></div>
-      <p class="muted">Fri bredde er regnet mellom lukkede fronter i gangen på tregulvet. En åpen skuff eller skapdør tar av den samme plassen. Prøv med tape på gulvet og en vinterjakke på.</p>
+      <p class="muted">Fri bredde er det minste av passasjen ved fliskanten og avstanden mellom lukkede fronter, før grep og lister. En åpen skuff eller skapdør tar av den samme plassen. Prøv med tape på gulvet og en vinterjakke på.</p>
     </section>
   </main>
   <footer class="wrap row"><a href="../">← Personlig</a><a href="https://andeplane.github.io/demos/my-house/">Gå en tur i huset ↗</a></footer>

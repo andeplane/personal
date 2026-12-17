@@ -23,16 +23,17 @@ let empty=query.get('innredning')==='skjult';
 let scene, pending, failed=false;
 const world=$('world');
 function setNotice(message) {
-  $('notice').hidden=!message;
+  $('notice').hidden=view!=='room'||!message;
   $('notice').textContent=message;
 }
 function failRoom(){
   failed=true;
   $('download').disabled=true;
   setNotice('3D kunne ikke starte. Se plantegningen eller interiørbildet, og prøv en nettleser med WebGL 2.');
+  showView(view);
 }
 world.addEventListener('webglcontextlost',e=>{e.preventDefault();failRoom();});
-world.addEventListener('webglcontextrestored',()=>{failed=false;setNotice('');draw();});
+world.addEventListener('webglcontextrestored',()=>{failed=false;setNotice('');requestAnimationFrame(()=>showView(view));});
 const sketch = $('sketch');
 const photo = $('concept');
 const modal = $('full');
@@ -88,9 +89,10 @@ function showView(next) {
   $('stage').dataset.display=view;
   for (const id of ['previous','next','zoom','concept']) $(id).hidden=!interior;
   sketch.hidden=view!=='plan';
-  world.hidden=view!=='room';
+  world.hidden=view!=='room'||failed;
+  $('caption').hidden=view==='room'&&failed;
   $('tools').hidden=world.hidden;
-  $('notice').hidden=world.hidden||!$('notice').textContent;
+  $('notice').hidden=view!=='room'||!$('notice').textContent;
   pressed('camera',camera);
   $('empty').setAttribute('aria-pressed',String(empty));
   $('empty').textContent=empty?'Vis nye møbler':'Skjul nye møbler';
@@ -119,7 +121,7 @@ function selectItem(id,fromBelow=false) {
   selected=id;empty=false;
   const details=$('product-'+id);
   details.open=true;
-  showView(view==='interior'?'room':view);
+  showView(failed?'plan':view==='interior'?'room':view);
   if(fromBelow) $('forslag').scrollIntoView({block:'start'});
 }
 function routine() {
